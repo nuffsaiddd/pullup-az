@@ -189,6 +189,26 @@ figure.ph{cursor:zoom-in}
 .reward .rw button{position:static;width:100%;height:50px;border-radius:25px;border:0;background:var(--accent);color:var(--accentInk);font-size:15px;font-weight:700;margin-top:10px}
 .here{font-weight:700}
 .cl small{display:block;font-size:8px;font-weight:600;margin-top:-2px;opacity:.8}.cl{flex-direction:column;line-height:1}
+.crewbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.crewbtns button{height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;position:relative}
+.crewbtns i{font-style:normal;font-size:11px;font-weight:800;background:var(--accent);color:var(--accentInk);border-radius:9px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.tcard{border-radius:22px;padding:14px;background:linear-gradient(160deg,#232835,#0D0F13);border:2px solid #FF7A45;box-shadow:0 10px 30px rgba(0,0,0,.4);color:#F4F5F7;margin:6px 0 12px}
+.tc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tc-brand{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.06em}.tc-brand b{color:#FF5A1F}
+.tc-rank{font-size:12px;font-weight:800;color:#111;padding:4px 10px;border-radius:10px}
+.tc-photo{border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#20242D}.tc-photo img,.tc-photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.tc-name{font:700 22px 'Space Grotesk',sans-serif;margin-top:10px;line-height:1.15}.tc-sub{font-size:13px;color:#9AA1AE}
+.tc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.tc-stats div{background:#20242D;border-radius:10px;padding:8px}.tc-stats b{display:block;font:700 18px 'Space Grotesk',sans-serif}.tc-stats span{font-size:10px;color:#9AA1AE;text-transform:uppercase;letter-spacing:.05em}
+.tc-mods div{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;border-top:1px solid #2F3541}.tc-mods span{color:#9AA1AE}.tc-mods b{text-align:right}
+.tc-foot{display:flex;gap:12px;align-items:center;margin-top:10px}.tc-foot b{display:block;font-size:14px}.tc-foot span{display:block;font-size:12px;color:#9AA1AE}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.addgrid button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:16px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.addgrid span{font-size:22px}.addgrid b{font-size:14px}.addgrid small{font-size:12px;color:var(--muted)}.addgrid .soon{opacity:.6}
+.scanner{position:relative;aspect-ratio:1/1;max-width:320px;margin:10px auto 14px;border-radius:20px;background:radial-gradient(circle,#2A3040,#0D0F13);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.scanner p{color:#D5D9E0;font-size:13px;margin:0 0 16px}
+.sc-c{position:absolute;width:44px;height:44px;border:4px solid #FF5A1F}.tl{top:30px;left:30px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.tr{top:30px;right:30px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}.bl{bottom:60px;left:30px;border-right:0;border-top:0;border-radius:0 0 0 10px}.br{bottom:60px;right:30px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.sc-line{position:absolute;left:40px;right:40px;height:2px;background:#FF5A1F;box-shadow:0 0 12px #FF5A1F;top:40px;animation:scan 2s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 70px)}}
+.added{text-align:center;margin:6px 0}.added .ok{width:56px;height:56px;border-radius:50%;background:var(--green);color:#062;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
 </style>
 </head>
 <body>
@@ -737,6 +757,77 @@ function bindWho(m){const list=attendees(m);$('sheet').querySelectorAll('.wholis
   const el=$('arrive');if(el&&a){el.innerHTML=`<span class="livedot"></span><b>${esc(a.name)}</b> just pulled up in a ${esc(a.car)}`;el.classList.add('show');}},12000);}
 function tabTo(t){const b=document.querySelector(`.tabs button[data-t="${t}"]`);if(b)b.click();}
 
+// ===== Car card + add friends (demo) =====
+function friends(){try{return JSON.parse(localStorage.getItem('friends')||'[]');}catch(e){return[];}}
+function saveFriends(a){try{localStorage.setItem('friends',JSON.stringify(a));}catch(e){}}
+function qrCells(seed){const r=seeded('qr'+seed),N=25,g=[];for(let y=0;y<N;y++){g[y]=[];for(let x=0;x<N;x++)g[y][x]=r()<.5;}
+ const f=(ox,oy)=>{for(let y=0;y<7;y++)for(let x=0;x<7;x++){const e=x===0||y===0||x===6||y===6,c=x>=2&&x<=4&&y>=2&&y<=4;g[oy+y][ox+x]=e||c;}for(let i=-1;i<8;i++){[[ox+i,oy-1],[ox+i,oy+7],[ox-1,oy+i],[ox+7,oy+i]].forEach(([a,b])=>{if(a>=0&&b>=0&&a<N&&b<N)g[b][a]=false;});}};
+ f(0,0);f(N-7,0);f(0,N-7);return g;}
+function qrSVG(seed,size){const g=qrCells(seed),N=g.length;let r='';g.forEach((row,y)=>row.forEach((on,x)=>{if(on)r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`;}));return`<svg viewBox="-2 -2 ${N+4} ${N+4}" width="${size}" height="${size}" style="background:#fff;border-radius:8px;display:block" aria-label="Your Pull Up code"><g fill="#111">${r}</g></svg>`;}
+function rank(pts,meets){const s=pts+meets*10;return s>=1500?['Legend','#F59E0B']:s>=600?['OG','#A78BFA']:s>=200?['Regular','#60A5FA']:['Rookie','#34D399'];}
+function cardData(p){const pts=points(),m=(p.meets||0)+(p.me!==false?checkins().length:0);const shows=lines(p.shows).filter(l=>!/attended$/i.test(l)).length;const mods=lines(p.build).slice(0,4).map(l=>{const i=l.indexOf(':');return i>0?[l.slice(0,i),l.slice(i+1).trim()]:['Mod',l];});return{pts,m,shows,mods,rk:rank(pts,m),photo:p.photo||p.sample||''};}
+function cardHTML(p){const d=cardData(p);return`<div class="tcard"><div class="tc-top"><span class="tc-brand">PULL UP <b>AZ</b></span><span class="tc-rank" style="background:${d.rk[1]}">${d.rk[0]}</span></div>
+ <div class="tc-photo">${d.photo?`<img src="${esc(d.photo)}" alt="" crossorigin="anonymous">`:samplePhoto(p.car||p.name,1)}</div>
+ <div class="tc-name">${esc(p.car||'Your car')}</div><div class="tc-sub">${esc(p.name||'')} · @${esc((p.handle||'').replace('@',''))}</div>
+ <div class="tc-stats"><div><b>${d.m}</b><span>Meets</span></div><div><b>${d.pts}</b><span>Points</span></div><div><b>${d.shows}</b><span>Show car</span></div></div>
+ ${p.buildPublic&&d.mods.length?`<div class="tc-mods">${d.mods.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'<div class="tc-mods"><div><span>Build</span><b>Kept private</b></div></div>'}
+ <div class="tc-foot">${qrSVG(p.handle||p.name,74)}<div><b>Scan to add me</b><span>${esc(p.city||'Arizona')}</span><span>${esc(p.status||'')}</span></div></div></div>`;}
+async function cardPNG(p){const d=cardData(p),W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const grd=x.createLinearGradient(0,0,W,H);grd.addColorStop(0,'#1B1F28');grd.addColorStop(1,'#0D0F13');x.fillStyle=grd;x.fillRect(0,0,W,H);
+ x.strokeStyle=d.rk[1];x.lineWidth=12;x.strokeRect(24,24,W-48,H-48);
+ x.fillStyle='#F4F5F7';x.font='700 44px "Space Grotesk",sans-serif';x.fillText('PULL UP',70,112);x.fillStyle='#FF5A1F';x.fillText('AZ',270,112);
+ x.fillStyle=d.rk[1];const rw=x.measureText(d.rk[0]).width;x.font='700 36px sans-serif';const rw2=x.measureText(d.rk[0]).width+48;x.beginPath();x.roundRect(W-70-rw2,70,rw2,60,30);x.fill();x.fillStyle='#111';x.fillText(d.rk[0],W-70-rw2+24,112);
+ const px=70,py=160,pw=W-140,ph=620;x.save();x.beginPath();x.roundRect(px,py,pw,ph,28);x.clip();x.fillStyle='#20242D';x.fillRect(px,py,pw,ph);
+ if(d.photo){try{const img=await new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=d.photo;});const s=Math.max(pw/img.width,ph/img.height);x.drawImage(img,px+(pw-img.width*s)/2,py+(ph-img.height*s)/2,img.width*s,img.height*s);}catch(e){}}
+ x.restore();
+ x.fillStyle='#F4F5F7';x.font='700 64px "Space Grotesk",sans-serif';x.fillText((p.car||'Your car').slice(0,26),70,870);
+ x.fillStyle='#9AA1AE';x.font='500 36px sans-serif';x.fillText(`${p.name||''} · @${(p.handle||'').replace('@','')}`,70,925);
+ [[d.m,'MEETS'],[d.pts,'POINTS'],[d.shows,'SHOW CAR']].forEach(([v,l],i)=>{const bx=70+i*320;x.fillStyle='#20242D';x.beginPath();x.roundRect(bx,965,300,130,22);x.fill();x.fillStyle='#F4F5F7';x.font='700 56px "Space Grotesk",sans-serif';x.fillText(String(v),bx+26,1032);x.fillStyle='#9AA1AE';x.font='600 26px sans-serif';x.fillText(l,bx+26,1075);});
+ x.font='500 32px sans-serif';(p.buildPublic?d.mods:[['Build','Kept private']]).slice(0,3).forEach(([k,v],i)=>{const y=1150+i*52;x.fillStyle='#9AA1AE';x.fillText(k,70,y);x.fillStyle='#F4F5F7';x.textAlign='right';x.fillText(v.slice(0,34),W-330,y);x.textAlign='left';});
+ const g=qrCells(p.handle||p.name),N=g.length,qs=210,cs=qs/(N+4),qx=W-70-qs,qy=H-70-qs;x.fillStyle='#fff';x.beginPath();x.roundRect(qx,qy,qs,qs,18);x.fill();x.fillStyle='#111';g.forEach((row,yy)=>row.forEach((on,xx)=>{if(on)x.fillRect(qx+(xx+2)*cs,qy+(yy+2)*cs,cs+.5,cs+.5);}));
+ x.fillStyle='#F4F5F7';x.font='700 34px sans-serif';x.fillText('Scan to add me on Pull Up',70,H-120);x.fillStyle='#9AA1AE';x.font='500 28px sans-serif';x.fillText('Demo card',70,H-78);
+ return new Promise(res=>c.toBlob(res,'image/png'));}
+function crewSub(html,bind){mode='crew';$('sheet').classList.add('tall');$('sheet').innerHTML=`<div class="handle"></div><button class="back" id="csBack">‹ Back to crew</button>`+html;$('csBack').onclick=backToCrew;if(bind)bind();$('sheet').scrollTop=0;}
+function backToCrew(){mode=null;$('sheet').classList.remove('tall');renderCrewSheet();}
+function showMyCard(){const me=myProfile();crewSub(`<div class="sheethead"><h1>My card</h1></div>${cardHTML(me)}
+ <div class="btns"><button class="btn primary" id="cdShare">Share card</button><button class="btn" id="cdSave">Save image</button></div>
+ <p class="note">Friends scan the code to add you. Your card updates as you check in and add to your build. Edit your car on the Profile tab.</p>`,()=>{
+ const go=async share=>{const b=$(share?'cdShare':'cdSave');const t=b.textContent;b.textContent='Making it…';try{const blob=await cardPNG(me);const f=new File([blob],'pull-up-card.png',{type:'image/png'});
+  if(share&&navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'My Pull Up card'});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pull-up-card.png';a.click();}}catch(e){}b.textContent=t;};
+ $('cdShare').onclick=()=>go(true);$('cdSave').onclick=()=>go(false);});}
+const REQUESTS=[{id:'rq1',name:'Lena',car:'2021 Toyota GR Supra 3.0',handle:'demo_lena',city:'Tempe, AZ',status:'Show car',meets:22,color:'#F472B6',demo:true,buildPublic:true,build:'Body: Widebody kit\nSuspension: Air ride\nWheels: 19 in forged',shows:'FuelFest, 2025, Show car',via:'Met at Penske Cars & Coffee'},
+ {id:'rq2',name:'Andre',car:'1998 Toyota Supra Turbo',handle:'demo_andre',city:'Mesa, AZ',status:'Weekend toy',meets:41,color:'#22D3EE',demo:true,buildPublic:true,build:'Engine: 2JZ, single turbo\nPower: 780 whp',shows:'',via:'Scanned your card'}];
+function addFriend(p,how){const f=friends();if(f.some(x=>x.handle===p.handle))return false;f.unshift({...p,id:'f'+Date.now(),added:Date.now(),how});saveFriends(f);return true;}
+function friendAdded(p){crewSub(`<div class="added"><div class="ok">✓</div><h2 class="ev-title">${esc(p.name)} is in your crew</h2><p class="p">${esc(p.car||'')}</p></div>${cardHTML(p)}<div class="btns"><button class="btn primary" id="faCrew">Back to crew</button><button class="btn" id="faMore">Add more</button></div>`,()=>{$('faCrew').onclick=backToCrew;$('faMore').onclick=showAddFriends;});}
+function showAddFriends(){const done=JSON.parse(localStorage.getItem('reqDone')||'[]');const reqs=REQUESTS.filter(r=>!done.includes(r.id));
+ const seen=[];checkins().slice(-3).forEach(c=>{const m=meets.find(x=>x.name===c.meet);if(m)attendees(m).filter(a=>!a.me&&!a.crew).slice(0,3).forEach(a=>seen.push({...a,via:'At '+m.name}));});
+ const fh=new Set(friends().map(f=>f.handle));const sugg=seen.filter(s=>!fh.has(s.handle)).slice(0,5);
+ crewSub(`<div class="sheethead"><h1>Add friends</h1></div>
+ <div class="addgrid"><button id="afScan"><span>📷</span><b>Scan a card</b><small>Point at their Pull Up code</small></button><button id="afLink"><span>🔗</span><b>Send invite link</b><small>Text or DM it</small></button><button id="afSearch"><span>🔎</span><b>Find by Instagram</b><small>Search a handle</small></button><button id="afTap" class="soon"><span>📲</span><b>Tap phones</b><small>Coming in the app</small></button></div>
+ ${reqs.length?`<div class="sec"><b>Friend requests</b><span>${reqs.length}</span></div><ul class="wholist">${reqs.map(r=>`<li data-r="${r.id}"><span class="crewav" style="background:${r.color}">${initials(r.name)}</span><span class="meta"><b>${esc(r.name)}</b><span>${esc(r.car)} · ${esc(r.via)}</span></span><span class="decide"><button data-ok="${r.id}" aria-label="Accept ${esc(r.name)}">✓</button><button data-no="${r.id}" aria-label="Decline ${esc(r.name)}">✕</button></span></li>`).join('')}</ul>`:''}
+ <div class="sec"><b>People you've been at meets with</b></div>
+ ${sugg.length?`<ul class="wholist">${sugg.map((s,i)=>`<li data-s="${i}"><span class="crewav" style="background:${s.color}">${initials(s.name)}</span><span class="meta"><b>${esc(s.name)}</b><span>${esc(s.car)} · ${esc(s.via)}</span></span><button class="edit" data-add="${i}">Add</button></li>`).join('')}</ul>`:'<p class="p">Check in to a meet and the people you were there with show up here.</p>'}
+ <p class="note">Demo. Nobody is really added or notified.</p>`,()=>{
+ const mark=id=>{done.push(id);try{localStorage.setItem('reqDone',JSON.stringify(done));}catch(e){}};
+ $('sheet').querySelectorAll('[data-ok]').forEach(b=>b.onclick=e=>{e.stopPropagation();const r=REQUESTS.find(x=>x.id===b.dataset.ok);mark(r.id);addFriend(r,'request');friendAdded(r);});
+ $('sheet').querySelectorAll('[data-no]').forEach(b=>b.onclick=e=>{e.stopPropagation();mark(b.dataset.no);showAddFriends();});
+ $('sheet').querySelectorAll('[data-r]').forEach(li=>li.onclick=()=>{const r=REQUESTS.find(x=>x.id===li.dataset.r);renderProfile(r,false,{label:'‹ Add friends',fn:showAddFriends});});
+ $('sheet').querySelectorAll('[data-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=sugg[+b.dataset.add];addFriend(s,'meet');friendAdded(s);});
+ $('sheet').querySelectorAll('[data-s]').forEach(li=>li.onclick=()=>renderProfile(sugg[+li.dataset.s],false,{label:'‹ Add friends',fn:showAddFriends}));
+ $('afScan').onclick=showScanner;$('afSearch').onclick=showSearch;
+ $('afLink').onclick=async()=>{const me=myProfile();const url=location.href.split(/[?#]/)[0]+'?add='+encodeURIComponent((me.handle||'').replace('@',''));try{if(navigator.share)await navigator.share({title:'Add me on Pull Up',text:`Add ${me.name||'me'} on Pull Up`,url});else{await navigator.clipboard.writeText(url);$('afLink').querySelector('small').textContent='Link copied';}}catch(e){}};
+ $('afTap').onclick=()=>{$('afTap').querySelector('small').textContent='Needs the phone app, not the web demo';};});}
+function showScanner(){crewSub(`<div class="sheethead"><h1>Scan a card</h1></div><div class="scanner"><div class="sc-c tl"></div><div class="sc-c tr"></div><div class="sc-c bl"></div><div class="sc-c br"></div><div class="sc-line"></div><p>Point your camera at a Pull Up code</p></div>
+ <button class="btn primary" id="scDemo" style="width:100%">Demo: scan a card</button><p class="note">The real version opens your camera. The demo pretends it found a card.</p>`,()=>{
+ $('csBack').onclick=showAddFriends;$('scDemo').onclick=()=>{const r=seeded('scan'+Date.now());const name=FIRST[Math.floor(r()*FIRST.length)];const car=CARS.Mix[Math.floor(r()*CARS.Mix.length)];
+  const p={name,car,handle:'demo_'+name.toLowerCase()+Math.floor(r()*900+100),city:'Phoenix, AZ',status:'Weekend toy',meets:Math.floor(r()*40)+3,color:AVC[Math.floor(r()*AVC.length)],demo:true,buildPublic:false,build:'',shows:''};
+  $('scDemo').textContent='Found a card…';setTimeout(()=>{addFriend(p,'scan');friendAdded(p);},700);};});}
+function showSearch(){crewSub(`<div class="sheethead"><h1>Find by Instagram</h1></div><form class="form" id="sfForm"><label>Instagram handle <input name="h" placeholder="their_handle" autocapitalize="off" autocomplete="off" required></label><button class="btn primary" style="width:100%">Search</button></form><div id="sfRes"></div>`,()=>{
+ $('csBack').onclick=showAddFriends;$('sfForm').onsubmit=e=>{e.preventDefault();const h=new FormData(e.target).get('h').replace('@','').trim();const r=seeded('ig'+h);
+  const p={name:h.split(/[._\d]/)[0].replace(/^./,c=>c.toUpperCase())||h,car:CARS.Mix[Math.floor(r()*CARS.Mix.length)],handle:h,city:'Scottsdale, AZ',status:'Weekend toy',meets:Math.floor(r()*30)+1,color:AVC[Math.floor(r()*AVC.length)],demo:true,buildPublic:false,build:'',shows:''};
+  $('sfRes').innerHTML=`<ul class="wholist"><li><span class="crewav" style="background:${p.color}">${initials(p.name)}</span><span class="meta"><b>@${esc(h)}</b><span>${esc(p.car)} · demo result</span></span><button class="edit" id="sfAdd">Add</button></li></ul>`;
+  $('sfAdd').onclick=()=>{addFriend(p,'search');friendAdded(p);};};});}
+
 // ===== Crew tab (demo crew until accounts exist) =====
 let tab='map';
 const crewLayer=L.layerGroup().addTo(map);
@@ -775,6 +866,7 @@ function renderCrewSheet(){const timers=[['arrive','Till I arrive'],['1h','1 hr'
  const mine=share.on?{t:myPos&&crewDest?'On the way · '+Math.max(1,Math.round(milesBetween(myPos,destLL())/30*60))+' min':'Sharing · finding you…'}:null;
  $('sheet').innerHTML=`<div class="handle"></div>
  <div class="sheethead"><h1>${crew.name} <span class="demo">DEMO</span></h1><button class="toggle" id="invite" style="padding:0 12px;height:34px;border:0;color:var(--ink);font-weight:600;cursor:pointer">+ Invite</button></div>
+ <div class="crewbtns"><button id="myCard"><span>🪪</span>My card</button><button id="addF"><span>➕</span>Add friends${REQUESTS.filter(r=>!JSON.parse(localStorage.getItem('reqDone')||'[]').includes(r.id)).length?'<i>'+REQUESTS.filter(r=>!JSON.parse(localStorage.getItem('reqDone')||'[]').includes(r.id)).length+'</i>':''}</button></div>
  <div class="share${share.on?' on':''}"><div class="srow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${share.on?'#FF7A45':'currentColor'}" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
   <span class="t"><b>${share.on?'Sharing with '+crew.name:'Location off'}</b><span>${share.on?'Only this crew can see you':'Turn on to show your ETA to the crew'}</span></span>
   <button class="switch" role="switch" aria-checked="${share.on}" aria-label="Share my location with this crew" id="sw"><span></span></button></div>
@@ -782,7 +874,10 @@ function renderCrewSheet(){const timers=[['arrive','Till I arrive'],['1h','1 hr'
  <label style="font-size:13px;color:var(--muted)">Heading to</label><select class="dest" id="dest">${opts}</select>
  <ul class="list">${mine?`<li class="item"><span class="crewav" style="background:#F4F5F7">You</span><span class="meta"><b>You</b></span><span class="status" style="color:#FFB08F">${mine.t}</span></li>`:''}
  ${crew.members.map(mem=>{const s=statusOf(mem);return `<li class="item" data-m="${mem.id}"><span class="crewav" style="background:${mem.color}">${mem.init}</span><span class="meta"><b>${mem.name}</b></span><span class="status" id="st_${mem.id}" style="color:${s.c}">${s.t}</span></li>`;}).join('')}</ul>
+ ${friends().length?`<div class="sec"><b>Friends</b><span>${friends().length}</span></div><ul class="list">${friends().map((f,i)=>`<li class="item" data-f="${i}"><span class="crewav" style="background:${f.color||'#FF7A45'}">${initials(f.name)}</span><span class="meta"><b>${esc(f.name)}</b><span>${esc(f.car||'')}</span></span><span class="status" style="color:var(--muted)">Not sharing</span></li>`).join('')}</ul>`:''}
  <p class="note">Demo crew with simulated friends. Real friends and live sharing arrive when accounts are added.</p>`;
+ $('myCard').onclick=showMyCard;$('addF').onclick=showAddFriends;
+ $('sheet').querySelectorAll('[data-f]').forEach(li=>li.onclick=()=>{const f=friends()[+li.dataset.f];mode='crew';$('sheet').classList.add('tall');renderProfile(f,false,{label:'‹ Back to crew',fn:backToCrew});});
  $('sw').onclick=()=>{share.on=!share.on;try{localStorage.setItem('crewShare',JSON.stringify(share));}catch(e){}share.on?startSharing():stopSharing();drawCrew();renderCrewSheet();};
  $('sheet').querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{share.timer=b.dataset.tm;try{localStorage.setItem('crewShare',JSON.stringify(share));}catch(e){}renderCrewSheet();});
  $('dest').onchange=e=>{crewDest=meets[+e.target.value];crew.members.forEach(m=>{if(m.id==='mr'){m.pos=[33.5387,-112.186];m.at=false;}if(m.id==='kj'){m.pos=[33.4255,-111.94];m.at=false;}});renderCrew();};
