@@ -186,6 +186,9 @@ figure.ph{cursor:zoom-in}
 .bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
 .bdg div{background:var(--panel2);border-radius:12px;padding:10px 8px;text-align:center;opacity:.45}.bdg div.on{opacity:1;box-shadow:inset 0 0 0 1px rgba(250,204,21,.5)}
 .bdg span{font-size:22px;display:block}.bdg b{display:block;font-size:12px;margin-top:4px}.bdg small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.reward .rw button{position:static;width:100%;height:50px;border-radius:25px;border:0;background:var(--accent);color:var(--accentInk);font-size:15px;font-weight:700;margin-top:10px}
+.here{font-weight:700}
+.cl small{display:block;font-size:8px;font-weight:600;margin-top:-2px;opacity:.8}.cl{flex-direction:column;line-height:1}
 </style>
 </head>
 <body>
@@ -575,14 +578,14 @@ const tiles={night:['World_Dark_Gray_Base','World_Dark_Gray_Reference'],day:['Wo
 const ATTR='Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
 function makeLayer(mode){return L.layerGroup(tiles[mode].map((n,i)=>L.tileLayer(ESRI+n+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:i?'':ATTR})));}
 let layer=makeLayer('night').addTo(map);
-const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:60,iconCreateFunction:c=>{const ms=c.getAllChildMarkers();const hot=ms.some(x=>x.options.hot==='#F43F5E')?'#F43F5E':ms.some(x=>x.options.hot==='#FACC15')?'#FACC15':ms.some(x=>x.options.hot==='#34D399')?'#34D399':'#9AA1AE';return L.divIcon({html:`<div class="cl" style="background:${hot}">${c.getChildCount()}</div>`,className:'marker-cluster-custom',iconSize:[46,46]});}});
+const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:60,iconCreateFunction:c=>{const ms=c.getAllChildMarkers();const hot=ms.some(x=>x.options.hot==='#F43F5E')?'#F43F5E':ms.some(x=>x.options.hot==='#FACC15')?'#FACC15':ms.some(x=>x.options.hot==='#34D399')?'#34D399':'#9AA1AE';const cars=ms.reduce((t,x)=>t+(x.options.cars||0),0);return L.divIcon({html:`<div class="cl" style="background:${hot}">${cars?cars+'<small>cars</small>':c.getChildCount()}</div>`,className:'marker-cluster-custom',iconSize:[46,46]});}});
 map.addLayer(cluster);
 let me=null;
 
 function visible(){const now=azNow();return meets.filter(m=>!m.featured).map(m=>({m,o:nextOccurrence(m,now)})).filter(x=>x.o&&inWindow(x.o,now))
  .filter(x=>scene==='All'||String(x.m.scene||'').toLowerCase().includes(scene.toLowerCase()))
  .filter(x=>!query||(x.m.name+' '+x.m.address).toLowerCase().includes(query))
- .sort((a,b)=>me?dist(a.m)-dist(b.m):a.o.start-b.o.start);}
+ .sort((a,b)=>me?dist(a.m)-dist(b.m):(a.o.start-b.o.start)||(crowd(b.m)-crowd(a.m)));}
 function dist(m){if(!me)return 0;const R=3959,toR=Math.PI/180,dl=(m.latitude-me[0])*toR,dg=(m.longitude-me[1])*toR;const a=Math.sin(dl/2)**2+Math.cos(me[0]*toR)*Math.cos(m.latitude*toR)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
 function miles(m){return me?dist(m).toFixed(1)+' mi · ':'';}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -595,14 +598,14 @@ function render(){
   if(tab==='profile'){cluster.clearLayers();crewLayer.clearLayers();renderProfile(myProfile(),true);return;}
   crewLayer.clearLayers();
   cluster.clearLayers();const v=visible();
-  v.forEach(({m,o})=>{const c=colorFor(m,o);const mk=L.marker([m.latitude,m.longitude],{hot:c,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${c};color:#111">${o.start<=azNow()?crowd(m):''}</div>`,iconSize:[36,36]})});mk.on('click',()=>{selected=m;showCard();});cluster.addLayer(mk);});
+  v.forEach(({m,o})=>{const c=colorFor(m,o);const mk=L.marker([m.latitude,m.longitude],{hot:c,cars:o.start<=azNow()?crowd(m):0,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${c};color:#111">${o.start<=azNow()?crowd(m):''}</div>`,iconSize:[36,36]})});mk.on('click',()=>{selected=m;showCard();});cluster.addLayer(mk);});
   if(selected)showCard();else showList(v);
 }
 function showList(v){
   const label={now:'live now',tonight:'tonight',weekend:'this weekend',week:'this week'}[when];
   $('sheet').innerHTML=`<div class="handle"></div>${featured().map(({m},i)=>`<button class="feat" data-f="${i}">${m.photo?`<img src="${esc(m.photo)}" alt="">`:samplePhoto(m.name,2)}<span class="ft"><span class="fb">★ Featured · ${esc(accessLabel(m.access))}</span><b>${esc(m.name)}</b><span>${esc(longDate(m).split(' · ')[0])} · ${esc(m.venue||'')}</span></span></button>`).join('')}<div class="sheethead"><h1>${v.length} meet${v.length===1?'':'s'} ${label}</h1><div class="toggle"><button id="vMap" class="${view==='map'?'on':''}">Map</button><button id="vList" class="${view==='list'?'on':''}">List</button></div></div>`+(view==='map'?`<div class="maprow"><button class="hostline" id="hostBtn">+ Host a meet</button><button class="livetoggle${liveDemo?' on':''}" id="liveT"><span class="livedot"></span>Live demo ${liveDemo?'on':'off'}</button></div>`:'')+
-   (view==='list'?(v.length?`<ul class="list">${v.map(({m,o},i)=>`<li class="item" data-i="${i}"><span class="dot" style="background:${colorFor(m,o)}"></span><span class="meta"><b>${esc(m.name)}</b><span>${o.start<=azNow()?`<b style="color:${colorFor(m,o)}">${crowd(m)} here</b> · `:''}${miles(m)}${fmt(o)}${m.scene?' · '+esc(m.scene):''}</span></span><button class="go" data-go="${i}" aria-label="Navigate to ${esc(m.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></li>`).join('')}</ul>`:`<div class="empty">No meets ${label}. Try Tonight or This week.</div>`)+
-   `<div class="btns"><button class="btn" id="hostBtn">+ Host a meet</button>${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><button class="livetoggle${liveDemo?' on':''}" id="liveT"><span class="livedot"></span>Live demo ${liveDemo?'on':'off'}</button><p class="note">Red is full send, yellow is heating up, green is chill, grey hasn't started. Live crowd counts are coming soon.</p>`:'');
+   (view==='list'?(v.length?`<ul class="list">${v.map(({m,o},i)=>`<li class="item" data-i="${i}"><span class="dot" style="background:${colorFor(m,o)}"></span><span class="meta"><b>${esc(m.name)}</b><span>${o.start<=azNow()?`<span class="here" style="color:${colorFor(m,o)}">${crowd(m)} here</span> · `:''}${miles(m)}${fmt(o)}${m.scene?' · '+esc(m.scene):''}</span></span><button class="go" data-go="${i}" aria-label="Navigate to ${esc(m.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></li>`).join('')}</ul>`:`<div class="empty">No meets ${label}. Try Tonight or This week.</div>`)+
+   `<div class="btns"><button class="btn" id="hostBtn">+ Host a meet</button>${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><button class="livetoggle${liveDemo?' on':''}" id="liveT"><span class="livedot"></span>Live demo ${liveDemo?'on':'off'}</button><p class="note">Red is full send, yellow is heating up, green is chill, grey hasn't started. Crowd counts are demo numbers for now.</p>`:'');
   $('sheet').querySelectorAll('.item').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.go'))return;selected=v[+el.dataset.i].m;map.setView([selected.latitude,selected.longitude],14);showCard();}));
   $('sheet').querySelectorAll('.go').forEach(el=>el.addEventListener('click',()=>navigate(v[+el.dataset.go].m)));
   $('sheet').querySelectorAll('.feat').forEach(el=>el.onclick=()=>openEvent(featured()[+el.dataset.f].m));if($('hostBtn'))$('hostBtn').onclick=startHost;
@@ -627,7 +630,7 @@ function showCard(){const m=selected,o=nextOccurrence(m,azNow());
   $('back').onclick=()=>{clearInterval(whoTimer);selected=null;render();};$('nav').onclick=()=>navigate(m);
   if($('ciGo'))$('ciGo').onclick=()=>doCheckin(m);if($('ciLeave'))$('ciLeave').onclick=()=>leaveMeet(m);
   bindWho(m);placeLegend();}
-function placeLegend(){requestAnimationFrame(()=>{$('legend').style.display=(tab!=='map'||mode)?'none':'';const h=$('sheet').offsetHeight+document.querySelector('.tabs').offsetHeight;$('legend').style.bottom=(h+12)+'px';document.documentElement.style.setProperty('--sheetH',h+'px');});}
+function placeLegend(){requestAnimationFrame(()=>{$('legend').style.display=(tab!=='map'||mode||$('sheet').offsetHeight>innerHeight*.55)?'none':'';const h=$('sheet').offsetHeight+document.querySelector('.tabs').offsetHeight;$('legend').style.bottom=(h+12)+'px';document.documentElement.style.setProperty('--sheetH',h+'px');});}
 
 // --- navigation hand-off
 function links(m){const ll=m.latitude+','+m.longitude,q=encodeURIComponent(m.address||m.name);return{apple:`https://maps.apple.com/?daddr=${ll}&q=${q}`,google:`https://www.google.com/maps/dir/?api=1&destination=${ll}`,waze:`https://waze.com/ul?ll=${ll}&navigate=yes`};}
