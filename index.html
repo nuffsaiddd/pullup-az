@@ -120,6 +120,41 @@ body.profile .sheet,body.crew .sheet.tall{max-height:80vh}
 .form textarea{min-height:96px;resize:vertical}
 .form .hint{font-weight:400;font-size:12px}
 .edit{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:600;cursor:pointer;flex-shrink:0}
+.fpin{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);box-shadow:0 0 0 3px var(--bg),0 0 0 10px rgba(245,158,11,.3)}
+.sheet.event{max-height:84vh}
+.feat{display:flex;gap:10px;align-items:center;width:100%;padding:8px;margin:2px 0 8px;border-radius:16px;border:1px solid rgba(245,158,11,.5);background:linear-gradient(90deg,rgba(245,158,11,.14),transparent);color:var(--ink);text-align:left;cursor:pointer}
+.feat img,.feat svg{width:64px;height:64px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.ft{display:flex;flex-direction:column;gap:2px;min-width:0}.ft b{font:700 16px 'Space Grotesk',sans-serif}.ft span{font-size:12px;color:var(--muted)}.ft .fb{color:#F59E0B;font-weight:700}
+.hostline{border:0;background:transparent;color:var(--accent);font-weight:600;font-size:14px;padding:4px 0 2px;cursor:pointer}
+.ev-hero{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--panel2);margin:6px 0 10px}
+.ev-hero img,.ev-hero svg{width:100%;height:100%;object-fit:cover;display:block}
+.ev-flags{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap}.ev-flags span{font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(13,15,19,.8);color:#fff}.ev-flags span:first-child{color:#FBBF24}
+.ev-title{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:1.1}
+.lockline{font-weight:400;color:var(--muted);font-size:13px}
+.capbox{background:var(--panel2);border-radius:14px;padding:12px;margin:12px 0}
+.caprow{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}.caprow span{color:var(--muted)}
+.cap{height:8px;border-radius:4px;background:var(--line);margin:6px 0 4px;overflow:hidden}.cap div{height:100%;background:linear-gradient(90deg,var(--accent),#F59E0B);border-radius:4px}
+.status-card{border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:var(--panel2)}.status-card b{display:block;font-size:16px}.status-card>span{font-size:13px;color:var(--muted)}
+.status-card.ok{border-color:rgba(52,211,153,.6)}
+.pass{display:flex;gap:12px;align-items:center;margin-top:10px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.team div{background:var(--panel2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.team b{font-size:13px;line-height:1.2}.team span:last-child{font-size:11px;color:var(--muted)}
+.tav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--accent);color:var(--accentInk)}
+.team div:nth-child(2) .tav{background:#60A5FA;color:#0B1220}.team div:nth-child(n+3) .tav{background:#F59E0B;color:#1A1200}
+.hl,.rules{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5}.hl li::marker{color:var(--accent)}.rules li{color:var(--muted)}
+.sched div{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.sched span{width:74px;flex-shrink:0;color:var(--accent);font-weight:700}.sched b{font-weight:500}
+.vend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.vend div{background:var(--panel2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.vi{font-size:20px}.vc{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.vend b{font-size:13px}.vw{font-size:11px;color:var(--muted)}
+.faq{border-top:1px solid var(--line);padding:8px 0}.faq summary{font-size:14px;font-weight:600;cursor:pointer}
+.decide{display:flex;gap:6px}.decide button{width:38px;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;cursor:pointer}.decide button:first-child{background:var(--green);border-color:var(--green);color:#062}
+.steps{display:flex;gap:4px;margin-top:4px}.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps .done{background:var(--accent)}.steps .cur{background:#FFB08F}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin:6px 0}
+.form .check{flex-direction:row;align-items:center;gap:10px;color:var(--ink)}.form .check input{width:22px;height:22px;accent-color:#FF5A1F}
+.example{width:100%;padding:12px;border-radius:12px;border:1px dashed rgba(245,158,11,.7);background:rgba(245,158,11,.08);color:#F59E0B;font-weight:600;cursor:pointer;margin-top:8px}
+.vpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vpick .chip{height:auto;min-height:34px;padding:6px 12px;white-space:normal;text-align:left}
+.preview{border:1px dashed var(--line);border-radius:16px;padding:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -512,7 +547,7 @@ const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:6
 map.addLayer(cluster);
 let me=null;
 
-function visible(){const now=azNow();return meets.map(m=>({m,o:nextOccurrence(m,now)})).filter(x=>x.o&&inWindow(x.o,now))
+function visible(){const now=azNow();return meets.filter(m=>!m.featured).map(m=>({m,o:nextOccurrence(m,now)})).filter(x=>x.o&&inWindow(x.o,now))
  .filter(x=>scene==='All'||String(x.m.scene||'').toLowerCase().includes(scene.toLowerCase()))
  .filter(x=>!query||(x.m.name+' '+x.m.address).toLowerCase().includes(query))
  .sort((a,b)=>me?dist(a.m)-dist(b.m):a.o.start-b.o.start);}
@@ -520,7 +555,10 @@ function dist(m){if(!me)return 0;const R=3959,toR=Math.PI/180,dl=(m.latitude-me[
 function miles(m){return me?dist(m).toFixed(1)+' mi · ':'';}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
+const featLayer=L.layerGroup().addTo(map);
+function drawFeatured(){featLayer.clearLayers();if(tab!=='map')return;featured().forEach(({m})=>{const mk=L.marker([m.latitude,m.longitude],{zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="fpin">★</div>',iconSize:[42,42]})});mk.on('click',()=>openEvent(m));featLayer.addLayer(mk);});}
 function render(){
+  if(mode)return;drawFeatured();
   if(tab==='crew'){renderCrew();return;}
   if(tab==='profile'){cluster.clearLayers();crewLayer.clearLayers();renderProfile(myProfile(),true);return;}
   crewLayer.clearLayers();
@@ -530,11 +568,12 @@ function render(){
 }
 function showList(v){
   const label={now:'live now',tonight:'tonight',weekend:'this weekend',week:'this week'}[when];
-  $('sheet').innerHTML=`<div class="handle"></div><div class="sheethead"><h1>${v.length} meet${v.length===1?'':'s'} ${label}</h1><div class="toggle"><button id="vMap" class="${view==='map'?'on':''}">Map</button><button id="vList" class="${view==='list'?'on':''}">List</button></div></div>`+
+  $('sheet').innerHTML=`<div class="handle"></div>${featured().map(({m},i)=>`<button class="feat" data-f="${i}">${m.photo?`<img src="${esc(m.photo)}" alt="">`:samplePhoto(m.name,2)}<span class="ft"><span class="fb">★ Featured · ${esc(accessLabel(m.access))}</span><b>${esc(m.name)}</b><span>${esc(longDate(m).split(' · ')[0])} · ${esc(m.venue||'')}</span></span></button>`).join('')}<div class="sheethead"><h1>${v.length} meet${v.length===1?'':'s'} ${label}</h1><div class="toggle"><button id="vMap" class="${view==='map'?'on':''}">Map</button><button id="vList" class="${view==='list'?'on':''}">List</button></div></div>`+(view==='map'?`<button class="hostline" id="hostBtn">+ Host a meet</button>`:'')+
    (view==='list'?(v.length?`<ul class="list">${v.map(({m,o},i)=>`<li class="item" data-i="${i}"><span class="dot" style="background:${colorFor(m,o)}"></span><span class="meta"><b>${esc(m.name)}</b><span>${miles(m)}${fmt(o)}${m.scene?' · '+esc(m.scene):''}</span></span><button class="go" data-go="${i}" aria-label="Navigate to ${esc(m.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></li>`).join('')}</ul>`:`<div class="empty">No meets ${label}. Try Tonight or This week.</div>`)+
-   `<div class="btns">${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><p class="note">Pin colour shows how big a meet usually gets. Live crowd counts are coming soon.</p>`:'');
+   `<div class="btns"><button class="btn" id="hostBtn">+ Host a meet</button>${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><p class="note">Pin colour shows how big a meet usually gets. Live crowd counts are coming soon.</p>`:'');
   $('sheet').querySelectorAll('.item').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.go'))return;selected=v[+el.dataset.i].m;map.setView([selected.latitude,selected.longitude],14);showCard();}));
   $('sheet').querySelectorAll('.go').forEach(el=>el.addEventListener('click',()=>navigate(v[+el.dataset.go].m)));
+  $('sheet').querySelectorAll('.feat').forEach(el=>el.onclick=()=>openEvent(featured()[+el.dataset.f].m));if($('hostBtn'))$('hostBtn').onclick=startHost;
   $('vMap').onclick=()=>{view='map';render();};$('vList').onclick=()=>{view='list';render();};
   placeLegend();
 }
@@ -638,7 +677,7 @@ function renderCrewSheet(){const timers=[['arrive','Till I arrive'],['1h','1 hr'
  placeLegend();}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.body.classList.toggle('crew',tab==='crew');document.body.classList.toggle('profile',tab==='profile');$('sheet').classList.remove('tall');document.querySelectorAll('.tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.toggleAttribute('aria-current',x===b);});
  const off=tab!=='map';$('legend').style.display=off?'none':'';document.querySelector('.top .seg').style.display=off?'none':'';$('chips').style.display=off?'none':'';
- selected=null;if(tab!=='crew'&&crewTimer){clearInterval(crewTimer);crewTimer=null;}render();
+ mode=null;$('sheet').classList.remove('event');selected=null;if(tab!=='crew'&&crewTimer){clearInterval(crewTimer);crewTimer=null;}render();
  if(tab==='map'&&meets.length)map.fitBounds(L.latLngBounds(meets.map(m=>[m.latitude,m.longitude])),{paddingTopLeft:[20,170],paddingBottomRight:[20,120],maxZoom:11});});
 if(share.on)startSharing();
 
@@ -677,8 +716,8 @@ function renderProfile(p,isMe){
  ${canSeeBuild&&build.length?build.map(l=>{const i=l.indexOf(':');return i>0?`<div class="kv"><span>${esc(l.slice(0,i))}</span><span>${esc(l.slice(i+1).trim())}</span></div>`:`<div class="kv"><span>Mod</span><span>${esc(l)}</span></div>`;}).join(''):canSeeBuild?'<p class="p">No build details yet.</p>':'<div class="locked"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Build kept private by the owner</div>'}
  <div class="sec"><b>Show car history</b><span>${shows.length} event${shows.length===1?'':'s'}</span></div>
  ${shows.length?shows.map(x=>{const [c,b]=showBadge(x.kind);return `<div class="kv"><span style="color:var(--ink)">${esc(x.ev)}${x.yr?' · '+esc(x.yr):''}</span><span class="badge" style="color:${c};background:${b}">${esc(x.kind)}</span></div>`;}).join(''):`<p class="p">${isMe?'Add events like Bimmerinvasion, FuelFest or Wekfest in Edit.':'No events yet.'}</p>`}
- ${isMe?'<p class="note">Your profile is saved on this phone for now. It goes online when accounts are added.</p>':'<p class="note">Demo profile.</p>'}`;
- if(isMe)$('pfEdit').onclick=()=>editProfile(p);
+ ${isMe?`<div class="sec"><b>Your events</b><span>${myEvents().length}</span></div>${myEvents().map((e,i)=>`<div class="kv" data-me="${i}" style="cursor:pointer"><span style="color:var(--ink)">${esc(e.name)}</span><span>${esc(longDate(e).split(' · ')[0])} ›</span></div>`).join('')}<button class="btn primary" id="pfHost" style="width:100%;margin-top:10px">+ Host a meet</button>`:''}${isMe?'<p class="note">Your profile is saved on this phone for now. It goes online when accounts are added.</p>':'<p class="note">Demo profile.</p>'}`;
+ if(isMe){$('pfEdit').onclick=()=>editProfile(p);$('pfHost').onclick=startHost;$('sheet').querySelectorAll('[data-me]').forEach(el=>el.onclick=()=>{const e=myEvents()[+el.dataset.me];const m=meets.find(x=>x.id===e.id)||e;openEvent(m);});}
  if(!isMe)$('pfBack').onclick=()=>{$('sheet').classList.remove('tall');renderCrewSheet();};
  $('sheet').scrollTop=0;placeLegend();}
 function editProfile(p){
@@ -705,11 +744,220 @@ function editProfile(p){
   if(saveMyProfile(np))renderProfile(myProfile(),true);};
  $('sheet').scrollTop=0;}
 
+// ===== Featured events + host tools (demo) =====
+const SUPRA_PHOTO='https://images.unsplash.com/photo-1663816412455-b8299358eed2?w=1200&q=70&auto=format&fit=crop';
+const EVENTS=[{
+ id:'supra-reveal',featured:true,demo:true,
+ name:'Supra Built Reveal',type:'Invite-only show',
+ tagline:'A private, after-hours build reveal inside a jet hangar.',
+ repeats:'once',date:'2027-02-20',start_time:'4:00 PM',end_time:'9:30 PM',
+ venue:'Pinnacle West Hangar',address:'8014 E McClain Dr, Scottsdale, AZ 85260',
+ latitude:33.6262,longitude:-111.9128,scene:'JDM; Supra; Show',
+ photo:SUPRA_PHOTO,credit:'Andrew Akabane',creditLink:'https://unsplash.com/photos/OgrdSgr825o',
+ team:'Supras of the Valley, Host\nSuperb, Co-host\nHTP Motorsport, Presenting sponsor',
+ about:'Supras of the Valley is pulling the cover off its latest full build, and it is doing it under the lights of a private jet hangar at Scottsdale Airport.\n\nThis is a curated show, not an open meet. Every car on the floor is hand-picked by the hosts, and the guest list is capped at 80 people. That means room to actually walk around the cars, talk to the people who built them and get clean photos without a crowd in every shot.\n\nExpect a proper reveal moment, a builder walk-around with HTP Motorsport, coffee and food on site, and a limited merch drop you can only get at the event. There is no entry at the gate. Request an invite or apply to show your car in the app.',
+ highlights:'The reveal at 7:00 PM\n25 hand-picked show cars\nBuilder Q&A with HTP Motorsport\nPhoto hour under the hangar lights\nLimited merch drop, event only',
+ access:'invite',capacity:80,showCars:25,curated:true,hideAddress:true,
+ age:'All ages with an invite. Under 16 must come with an adult.',
+ price:'Free with an invite',
+ vendors:'Coffee, Espresso bar, Vendor to be announced\nFood, Food truck, Vendor to be announced\nClothing, Supras of the Valley merch drop, Host\nClothing, Streetwear pop-up, Vendor to be announced\nDetailing, Quick-detail station for show cars, Vendor to be announced\nPhotography, Event photographer and media passes, Vendor to be announced\nParts, HTP Motorsport display, Sponsor\nMusic, DJ, Vendor to be announced',
+ schedule:'4:00 PM, Show car load-in (approved show cars only)\n5:30 PM, Doors open for guests\n6:00 PM, Coffee, food and vendors open\n7:00 PM, The reveal\n7:30 PM, Builder Q&A with HTP Motorsport\n8:00 PM, Photo hour\n9:30 PM, Roll out, one car at a time',
+ rules:'Invite only. Your name must be on the list, and bring a photo ID.\nNo revving, burnouts or launches, coming in or leaving.\nWalking speed inside the airport gates.\nThis is a working airport. Stay inside the marked show area and never touch aircraft.\nNo drones. Airport airspace.\nNo outside alcohol.\nFollow staff directions at load-in and roll out.',
+ faq:'Can I bring a friend? | Each invite covers one person. Your friend can request their own invite.\nWhere do I park? | Show cars park inside the hangar. Guests park in the marked lot; directions come with your pass.\nWhat if it rains? | The whole show is indoors.\nCan I shoot photos or video? | Yes. Content creators can ask the hosts for a media pass.\nWhy is the address hidden? | Approved guests get the full address and gate directions with their pass.',
+ stats:{guests:61,cars:22,requests:143}
+}];
+const VENDOR_CATS=['Coffee','Food','Clothing','Detailing','Photography','Parts','Music','Drinks'];
+const VENDOR_ICON={Coffee:'☕',Food:'🌮',Clothing:'👕',Detailing:'✨',Photography:'📸',Parts:'🔧',Music:'🎧',Drinks:'🥤'};
+const RULE_PRESETS=['No revving, burnouts or launches, coming in or leaving.','Walking speed in and out of the lot.','Take your trash with you.','No outside alcohol.','Respect the venue and its neighbours.','No drones.'];
+const DEMO_APPLICANTS=[
+ {name:'Andre',car:'1998 Toyota Supra Turbo (MK4)',type:'car',note:'2JZ, single turbo, 780 whp'},
+ {name:'Lena',car:'2021 Toyota GR Supra 3.0',type:'car',note:'Widebody, air suspension'},
+ {name:'Priya',car:'1994 Toyota Supra (MK4)',type:'car',note:'Restored, original paint'},
+ {name:'Marcus',car:'2002 Nissan Skyline GT-R (R34)',type:'guest',note:'Night Crew'},
+ {name:'Tom',car:'2023 Toyota GR Supra 6MT',type:'guest',note:'Member of Supras of the Valley'},
+ {name:'Kai',car:'2023 Toyota GR86',type:'guest',note:'Night Crew'}];
+let mode=null; // 'event' | 'host' when a full-screen sheet is open
+function myEvents(){try{return JSON.parse(localStorage.getItem('myEvents')||'[]');}catch(e){return[];}}
+function saveMyEvents(a){try{localStorage.setItem('myEvents',JSON.stringify(a));return true;}catch(e){alert('Could not save. The cover photo may be too large.');return false;}}
+function rsvp(id){try{return JSON.parse(localStorage.getItem('rsvp:'+id)||'null');}catch(e){return null;}}
+function setRsvp(id,v){try{v?localStorage.setItem('rsvp:'+id,JSON.stringify(v)):localStorage.removeItem('rsvp:'+id);}catch(e){}}
+function splitRows(t,n){return lines(t).map(l=>{const p=l.split(',').map(x=>x.trim());return n?[...p.slice(0,n-1),p.slice(n-1).join(', ')]:p;});}
+function longDate(m){const o=nextOccurrence(m,azNow());if(!o)return'';const t=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return o.start.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · '+t(o.start)+' to '+t(o.end);}
+function featured(){const now=azNow(),lim=new Date(now);lim.setDate(lim.getDate()+150);return meets.filter(m=>m.featured).map(m=>({m,o:nextOccurrence(m,now)})).filter(x=>x.o&&x.o.end>now&&x.o.start<lim).sort((a,b)=>a.o.start-b.o.start);}
+function accessLabel(a){return{open:'Open to everyone',rsvp:'RSVP required',invite:'Invite only'}[a]||'Open to everyone';}
+function bar(n,of){const p=Math.min(100,Math.round(n/of*100));return`<div class="cap"><div style="width:${p}%"></div></div>`;}
+function fakeQR(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const N=21;let r='';const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return h%100;};
+ const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(rnd()<48)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;}
+ return`<svg viewBox="-1 -1 23 23" width="150" height="150" style="background:#fff;border-radius:10px" aria-label="Demo invite code">${r}${finder(0,0)}${finder(14,0)}${finder(0,14)}</svg>`;}
+function icsFor(m){const o=nextOccurrence(m,azNow());if(!o)return;const f=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pull Up//EN','BEGIN:VEVENT','UID:'+(m.id||m.name)+'@pullup','DTSTART;TZID=America/Phoenix:'+f(o.start),'DTEND;TZID=America/Phoenix:'+f(o.end),'SUMMARY:'+m.name,'LOCATION:'+(m.venue?m.venue+', ':'')+(m.address||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=(m.name||'meet').replace(/[^\w ]+/g,'')+'.ics';a.click();}
+
+function openEvent(m,opts={}){mode='event';selected=null;
+ if(!opts.preview&&m.latitude)map.setView([m.latitude,m.longitude],13);
+ $('sheet').classList.add('event');
+ const r=opts.preview?null:rsvp(m.id);const approved=r&&r.status==='approved';
+ const st=m.stats||{guests:0,cars:0,requests:0};
+ const team=splitRows(m.team,2);
+ const vendors=splitRows(m.vendors,3);
+ const sched=splitRows(m.schedule,2);
+ const faq=lines(m.faq).map(l=>l.split('|').map(x=>x.trim()));
+ const showAddr=!m.hideAddress||approved||opts.preview;
+ const hero=m.photo?`<img src="${esc(m.photo)}" alt="">`:samplePhoto(m.name,2);
+ let action='';
+ if(opts.preview)action='';
+ else if(!r)action=`<div class="btns"><button class="btn primary" id="evReq">${m.access==='open'?'I\'m going':m.access==='rsvp'?'RSVP':'Request an invite'}</button>${m.showCars?'<button class="btn" id="evCar">Apply to show my car</button>':''}</div>`;
+ else if(r.status==='pending')action=`<div class="status-card"><b>${r.type==='car'?'Show car application sent':'Invite request sent'}</b><span>The hosts review every request by hand. You will get a notification when they decide.</span><div class="btns"><button class="btn" id="evSim">Demo: approve me</button><button class="btn" id="evCancel">Cancel request</button></div></div>`;
+ else action=`<div class="status-card ok"><b>You're on the list${r.type==='car'?' with your car':''}</b><div class="pass">${fakeQR(m.id+(r.type||''))}<div><span class="demo">DEMO PASS</span><p class="p" style="margin-top:8px">Show this at the gate. ${r.type==='car'?'Load-in starts at the time in the schedule. ':''}One pass per person.</p></div></div><div class="btns"><button class="btn primary" id="evNav">Directions</button><button class="btn" id="evCal">Add to calendar</button></div><button class="back" id="evCancel" style="margin-top:6px">Give up my spot</button></div>`;
+ $('sheet').innerHTML=`<div class="handle"></div>${opts.preview?'':'<button class="back" id="evBack">‹ Back to map</button>'}
+ <div class="ev-hero">${hero}${m.credit?`<div class="pf-credit">Photo: <a href="${esc(m.creditLink)}" target="_blank" rel="noopener">${esc(m.credit)}</a> on Unsplash</div>`:''}<div class="ev-flags"><span>★ Featured</span><span>${accessLabel(m.access)}</span>${m.demo||m.mine||opts.preview?'<span class="demo">DEMO</span>':''}</div></div>
+ <h2 class="ev-title">${esc(m.name)}</h2>${m.tagline?`<p class="p" style="color:var(--ink)">${esc(m.tagline)}</p>`:''}
+ <div class="kv"><span>When</span><span>${esc(longDate(m))}</span></div>
+ <div class="kv"><span>Where</span><span>${esc(m.venue||'')}${showAddr?`<br><span style="font-weight:400;color:var(--muted)">${esc(m.address)}</span>`:'<br><span class="lockline">🔒 Full address shared once you\'re approved</span>'}</span></div>
+ <div class="kv"><span>Entry</span><span>${esc(m.price||'Free')}</span></div>
+ ${m.age?`<div class="kv"><span>Ages</span><span>${esc(m.age)}</span></div>`:''}
+ ${m.capacity?`<div class="capbox"><div class="caprow"><span>Guest spots</span><b>${st.guests} of ${m.capacity}</b></div>${bar(st.guests,m.capacity)}${m.showCars?`<div class="caprow"><span>Show car spots${m.curated?' · hand-picked':''}</span><b>${st.cars} of ${m.showCars}</b></div>${bar(st.cars,m.showCars)}`:''}${st.requests?`<p class="p" style="margin:6px 0 0">${st.requests} people have asked to come.</p>`:''}</div>`:''}
+ ${action}
+ ${team.length?`<div class="sec"><b>Hosted by</b></div><div class="team">${team.map(([n,role])=>`<div><span class="tav">${initials(n)}</span><b>${esc(n)}</b><span>${esc(role||'')}</span></div>`).join('')}</div>`:''}
+ ${m.about?`<div class="sec"><b>About</b></div>${lines(m.about).map(p=>`<p class="p" style="color:var(--ink)">${esc(p)}</p>`).join('')}`:''}
+ ${m.highlights?`<div class="sec"><b>Highlights</b></div><ul class="hl">${lines(m.highlights).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
+ ${sched.length?`<div class="sec"><b>Schedule</b></div><div class="sched">${sched.map(([t,w])=>`<div><span>${esc(t)}</span><b>${esc(w||'')}</b></div>`).join('')}</div>`:''}
+ ${vendors.length?`<div class="sec"><b>Vendors</b><span>${vendors.length}</span></div><div class="vend">${vendors.map(([c,n,who])=>`<div><span class="vi">${VENDOR_ICON[c]||'•'}</span><span class="vc">${esc(c)}</span><b>${esc(n||'')}</b>${who?`<span class="vw">${esc(who)}</span>`:''}</div>`).join('')}</div>`:''}
+ ${m.rules?`<div class="sec"><b>House rules</b></div><ul class="rules">${lines(m.rules).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
+ ${faq.length?`<div class="sec"><b>Good to know</b></div>${faq.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p class="p">${esc(a||'')}</p></details>`).join('')}`:''}
+ ${opts.preview?'':`<div class="btns" style="margin-top:14px"><button class="btn" id="evShare">Share</button><button class="btn" id="evHost">Host tools</button></div><p class="note">Demo event. Nothing here is live, and no one is notified.</p>`}`;
+ const on=(id,f)=>{const el=$(id);if(el)el.onclick=f;};
+ on('evBack',closeEvent);
+ on('evReq',()=>applyForm(m,'guest'));on('evCar',()=>applyForm(m,'car'));
+ on('evSim',()=>{setRsvp(m.id,{...r,status:'approved'});openEvent(m);});
+ on('evCancel',()=>{if(confirm('Cancel your request for this event?')){setRsvp(m.id,null);openEvent(m);}});
+ on('evNav',()=>navigate(m));on('evCal',()=>icsFor(m));
+ on('evShare',()=>{const t=m.name+' · '+longDate(m);if(navigator.share)navigator.share({title:m.name,text:t,url:location.href}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+location.href);alert('Link copied');}});
+ on('evHost',()=>hostDash(m));
+ $('sheet').scrollTop=0;placeLegend();}
+function closeEvent(){mode=null;$('sheet').classList.remove('event');render();}
+
+function applyForm(m,type){const me=myProfile();
+ $('sheet').innerHTML=`<div class="handle"></div><button class="back" id="apBack">‹ ${esc(m.name)}</button>
+ <h2 class="ev-title" style="margin-top:4px">${type==='car'?'Apply to show your car':'Request an invite'}</h2>
+ <p class="p">${type==='car'?`The hosts hand-pick ${m.showCars||''} cars. Show them why yours belongs on the floor.`:'The hosts approve every guest. Your profile is shared with them.'}</p>
+ <form class="form" id="apForm">
+  <label>Name <input name="name" value="${esc(me.name)}" required></label>
+  <label>Instagram <input name="handle" value="${esc(me.handle)}" autocapitalize="off"></label>
+  ${type==='car'?`<label>Car <input name="car" value="${esc(me.car)}" required></label>
+  <label>Build highlights <span class="hint">Pulled from your profile. Edit it for this show.</span><textarea name="build">${esc(me.build)}</textarea></label>
+  <label>Photos of the car <input type="file" accept="image/*" multiple><span class="hint">3 to 5 clean shots help. Demo only, nothing uploads.</span></label>`:`<label>Who are you rolling with? <input name="crew" placeholder="Crew, club, or a friend who's going"></label>`}
+  <label>Anything the hosts should know? <textarea name="note" style="min-height:70px"></textarea></label>
+  ${m.rules?'<label style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" required style="width:22px;height:22px;accent-color:#FF5A1F"> I agree to the house rules</label>':''}
+  <button class="btn primary" type="submit" style="width:100%;margin-top:6px">Send ${type==='car'?'application':'request'}</button>
+ </form>`;
+ $('apBack').onclick=()=>openEvent(m);
+ $('apForm').onsubmit=e=>{e.preventDefault();setRsvp(m.id,{type,status:'pending'});openEvent(m);};
+ $('sheet').scrollTop=0;}
+
+function hostDash(m){
+ let apps;try{apps=JSON.parse(localStorage.getItem('apps:'+m.id)||'null');}catch(e){}
+ if(!apps)apps=DEMO_APPLICANTS.map(a=>({...a,status:'pending'}));
+ const save=()=>{try{localStorage.setItem('apps:'+m.id,JSON.stringify(apps));}catch(e){}};
+ const draw=()=>{const st=m.stats||{guests:0,cars:0,requests:0};
+  const add=t=>apps.filter(a=>a.status==='approved'&&(t?a.type===t:true)).length;
+  const g=st.guests+add(),c=st.cars+add('car');
+  $('sheet').innerHTML=`<div class="handle"></div><button class="back" id="hdBack">‹ ${esc(m.name)}</button>
+  <div class="sheethead"><h1>Host tools</h1><span class="demo">DEMO</span></div>
+  <div class="stats"><div><b>${g}/${m.capacity||'∞'}</b><span>Guests</span></div><div><b>${c}/${m.showCars||0}</b><span>Show cars</span></div><div><b>${apps.filter(a=>a.status==='pending').length}</b><span>To review</span></div></div>
+  <div class="sec"><b>Requests</b><span>Newest first</span></div>
+  <ul class="list" style="max-height:none">${apps.map((a,i)=>`<li class="item" style="cursor:default"><span class="crewav" style="background:${a.type==='car'?'#FF7A45':'#9AA1AE'}">${initials(a.name)}</span><span class="meta"><b>${esc(a.name)} · ${a.type==='car'?'Show car':'Guest'}</b><span>${esc(a.car)} · ${esc(a.note)}</span></span>${a.status==='pending'?`<span class="decide"><button data-ok="${i}" aria-label="Approve ${esc(a.name)}">✓</button><button data-no="${i}" aria-label="Decline ${esc(a.name)}">✕</button></span>`:`<span class="status" style="color:${a.status==='approved'?'var(--green)':'var(--muted)'}">${a.status==='approved'?'Approved':'Declined'}</span>`}</li>`).join('')}</ul>
+  <div class="sec"><b>Coming in later phases</b></div>
+  <div class="kv"><span>Scan passes at the gate</span><span>Door check-in</span></div>
+  <div class="kv"><span>Message every approved guest</span><span>Announcements</span></div>
+  <div class="kv"><span>Paid tickets and payouts</span><span>Ticketing</span></div>
+  <div class="kv"><span>Vendor and sponsor sign-ups</span><span>Vendor portal</span></div>
+  <button class="back" id="hdReset" style="margin-top:8px">Reset demo requests</button>`;
+  $('hdBack').onclick=()=>openEvent(m);
+  $('sheet').querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{apps[+b.dataset.ok].status='approved';save();draw();});
+  $('sheet').querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{apps[+b.dataset.no].status='declined';save();draw();});
+  $('hdReset').onclick=()=>{try{localStorage.removeItem('apps:'+m.id);}catch(e){}apps=DEMO_APPLICANTS.map(a=>({...a,status:'pending'}));draw();};
+  $('sheet').scrollTop=0;};
+ draw();}
+
+// --- Host a meet: step-by-step builder
+const HOST_STEPS=['Basics','When & where','Team','Guests','Vendors','Schedule','Rules','Preview'];
+let draft=null,hostStep=0;
+function blankDraft(){return{id:'my-'+Date.now(),featured:true,mine:true,name:'',type:'Open meet',tagline:'',about:'',scene:'',photo:'',repeats:'once',date:'',start_time:'7:00 PM',end_time:'10:00 PM',venue:'',address:'',hideAddress:false,team:(myProfile().name||'')+', Host',access:'open',capacity:'',showCars:'',curated:false,age:'All ages',price:'Free',vendors:'',schedule:'',rules:RULE_PRESETS.slice(0,3).join('\n'),faq:'',highlights:''};}
+function startHost(){mode='host';draft=blankDraft();hostStep=0;$('sheet').classList.add('event');drawHost();}
+function t24(s){const m=parseTime(s);if(m==null)return'';return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function t12(v){if(!v)return'';let[h,mi]=v.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mi).padStart(2,'0')+' '+ap;}
+function drawHost(){const s=hostStep,d=draft;const sel=(name,opts,val)=>`<select name="${name}">${opts.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`;}).join('')}</select>`;
+ let body='';
+ if(s===0)body=`<button type="button" class="example" id="hxEx">Fill in with the Supra Built Reveal example</button>
+  <label>Event name <input name="name" value="${esc(d.name)}" placeholder="Supra Built Reveal" required></label>
+  <label>What kind of meet? ${sel('type',['Open meet','Cars & coffee','Cruise','Car show','Invite-only show','Track day'],d.type)}</label>
+  <label>One-line hook <input name="tagline" value="${esc(d.tagline)}" placeholder="What makes this one worth showing up for?"></label>
+  <label>Description <textarea name="about" placeholder="Tell people what to expect. Blank lines start a new paragraph.">${esc(d.about)}</textarea></label>
+  <label>Highlights <span class="hint">One per line</span><textarea name="highlights" style="min-height:80px">${esc(d.highlights)}</textarea></label>
+  <label>Scene tags <span class="hint">Separate with ;</span><input name="scene" value="${esc(d.scene)}" placeholder="JDM; Supra; Show"></label>
+  <label>Cover photo <input type="file" id="hxPhoto" accept="image/*"><span class="hint">${d.photo?'Photo added.':'A wide shot works best.'}</span></label>`;
+ if(s===1)body=`<label>Date <input type="date" name="date" value="${esc(d.date)}" required></label>
+  <div class="two"><label>Starts <input type="time" name="start" value="${t24(d.start_time)}"></label><label>Ends <input type="time" name="end" value="${t24(d.end_time)}"></label></div>
+  <label>Venue name <input name="venue" value="${esc(d.venue)}" placeholder="Pinnacle West Hangar"></label>
+  <label>Address <input name="address" value="${esc(d.address)}" placeholder="Street, city"><span class="hint">In the demo, the pin goes where the map is centred. The real version finds the address.</span></label>
+  <label class="check"><input type="checkbox" name="hideAddress" ${d.hideAddress?'checked':''}> Only show the full address to approved guests</label>`;
+ if(s===2)body=`<p class="p">Who's putting this on? Add the host, co-hosts and sponsors, one per line as "Name, role".</p>
+  <label>Team <textarea name="team" placeholder="Supras of the Valley, Host&#10;Superb, Co-host&#10;HTP Motorsport, Presenting sponsor">${esc(d.team)}</textarea></label>
+  <p class="p">Roles that work well: Host, Co-host, Presenting sponsor, Sponsor, Media partner, Venue partner.</p>`;
+ if(s===3)body=`<label>Who can come? ${sel('access',[['open','Open to everyone'],['rsvp','RSVP required'],['invite','Invite only. I approve every guest.']],d.access)}</label>
+  <div class="two"><label>Guest limit <input type="number" name="capacity" min="0" value="${esc(d.capacity)}" placeholder="No limit"></label><label>Show car spots <input type="number" name="showCars" min="0" value="${esc(d.showCars)}" placeholder="0"></label></div>
+  <label class="check"><input type="checkbox" name="curated" ${d.curated?'checked':''}> I hand-pick the show cars (people apply)</label>
+  <label>Ages ${sel('age',['All ages','All ages with an invite. Under 16 must come with an adult.','16 and over','18 and over','21 and over'],d.age)}</label>
+  <label>Entry ${sel('price',['Free','Free with an invite','Paid tickets (coming in a later phase)'],d.price)}</label>`;
+ if(s===4){const rows=splitRows(d.vendors,3);body=`<p class="p">Tap what you'll have on site. Add names now or later.</p>
+  <div class="vpick">${VENDOR_CATS.map(c=>`<button type="button" class="chip${rows.some(r=>r[0]===c)?' on':''}" data-vc="${c}">${VENDOR_ICON[c]} ${c}</button>`).join('')}</div>
+  <label>Vendor list <span class="hint">One per line: Category, what it is, who</span><textarea name="vendors" id="hxVend" style="min-height:150px" placeholder="Coffee, Espresso bar, Vendor to be announced">${esc(d.vendors)}</textarea></label>`;}
+ if(s===5)body=`<p class="p">A simple run of show so people know when to arrive.</p>
+  <label>Schedule <span class="hint">One per line: Time, what happens</span><textarea name="schedule" style="min-height:170px" placeholder="5:30 PM, Doors open&#10;7:00 PM, The reveal">${esc(d.schedule)}</textarea></label>`;
+ if(s===6){const cur=lines(d.rules);body=`<p class="p">Rules keep spots open. Tap to add the common ones.</p>
+  <div class="vpick">${RULE_PRESETS.map((r,i)=>`<button type="button" class="chip${cur.includes(r)?' on':''}" data-rp="${i}">${esc(r.replace(/\.$/,''))}</button>`).join('')}</div>
+  <label>House rules <span class="hint">One per line</span><textarea name="rules" id="hxRules" style="min-height:130px">${esc(d.rules)}</textarea></label>
+  <label>Good to know <span class="hint">One per line: Question? | Answer</span><textarea name="faq" style="min-height:100px" placeholder="Where do I park? | Guest lot on the north side">${esc(d.faq)}</textarea></label>`;}
+ const last=s===HOST_STEPS.length-1;
+ $('sheet').innerHTML=`<div class="handle"></div><div class="sheethead"><h1>Host a meet</h1><button class="edit" id="hxClose">Close</button></div>
+  <div class="steps">${HOST_STEPS.map((n,i)=>`<span class="${i<s?'done':i===s?'cur':''}"></span>`).join('')}</div>
+  <p class="p" style="margin:6px 0 2px">Step ${s+1} of ${HOST_STEPS.length} · <b style="color:var(--ink)">${HOST_STEPS[s]}</b></p>
+  ${last?'<div id="hxPrev"></div>':`<form class="form" id="hxForm">${body}</form>`}
+  <div class="btns" style="margin-top:10px">${s?'<button class="btn" id="hxBack">Back</button>':''}<button class="btn primary" id="hxNext">${last?'Publish (demo)':'Next'}</button></div>
+  ${last?'<p class="note">Publishing in the demo saves it on this phone and puts a featured pin on your map. No one else sees it.</p>':''}`;
+ if(last)openEventInto(d);
+ const collect=()=>{const f=$('hxForm');if(!f)return true;if(!f.reportValidity())return false;const fd=new FormData(f);
+  for(const[k,v]of fd.entries())if(typeof v==='string')d[k]=v;
+  ['hideAddress','curated'].forEach(k=>{if(f.elements[k])d[k]=!!f.elements[k].checked;});
+  if(fd.has('start'))d.start_time=t12(fd.get('start'));if(fd.has('end'))d.end_time=t12(fd.get('end'));
+  d.capacity=d.capacity===''?'':+d.capacity;d.showCars=d.showCars===''?'':+d.showCars;return true;};
+ $('hxClose').onclick=()=>{if(confirm('Close without publishing? Your draft will be lost.')){mode=null;$('sheet').classList.remove('event');render();}};
+ if($('hxBack'))$('hxBack').onclick=()=>{collect();hostStep--;drawHost();};
+ $('hxNext').onclick=()=>{if(last){publishDraft();return;}if(!collect())return;hostStep++;drawHost();};
+ if($('hxEx'))$('hxEx').onclick=()=>{const keepId=d.id;draft={...EVENTS[0],id:keepId,mine:true,demo:false,stats:null,date:'2027-02-20'};drawHost();};
+ if($('hxPhoto'))$('hxPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,1200/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);d.photo=c.toDataURL('image/jpeg',.75);d.credit='';URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(f);};
+ $('sheet').querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>{const ta=$('hxVend');const c=b.dataset.vc;const ls=lines(ta.value);if(ls.some(l=>l.split(',')[0].trim()===c)){ta.value=ls.filter(l=>l.split(',')[0].trim()!==c).join('\n');b.classList.remove('on');}else{ta.value=[...ls,c+', , Vendor to be announced'].join('\n');b.classList.add('on');}});
+ $('sheet').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const ta=$('hxRules');const r=RULE_PRESETS[+b.dataset.rp];const ls=lines(ta.value);if(ls.includes(r)){ta.value=ls.filter(l=>l!==r).join('\n');b.classList.remove('on');}else{ta.value=[...ls,r].join('\n');b.classList.add('on');}});
+ $('sheet').scrollTop=0;}
+function openEventInto(d){const sheet=$('sheet');
+ // render the event page into a temporary sheet, then move it into the preview box
+ const saved=sheet.innerHTML;openEvent(d,{preview:true});const html=sheet.innerHTML;sheet.innerHTML=saved;mode='host';
+ const box=$('hxPrev');box.className='preview';box.innerHTML=html;
+ // rebind the step buttons lost by the swap
+ $('hxClose').onclick=()=>{if(confirm('Close without publishing? Your draft will be lost.')){mode=null;sheet.classList.remove('event');render();}};
+ $('hxBack').onclick=()=>{hostStep--;drawHost();};$('hxNext').onclick=publishDraft;}
+function publishDraft(){const d=draft;if(!d.name||!d.date){alert('Add a name and a date first.');hostStep=d.name?1:0;drawHost();return;}
+ const c=map.getCenter();const ev={...d,latitude:d.latitude||+c.lat.toFixed(5),longitude:d.longitude||+c.lng.toFixed(5),stats:{guests:0,cars:0,requests:0}};
+ const all=myEvents().filter(x=>x.id!==ev.id);all.push(ev);if(!saveMyEvents(all))return;
+ meets=meets.filter(x=>x.id!==ev.id).concat([ev]);draft=null;openEvent(ev);}
+
 // --- data
 function clean(rows){return rows.filter(r=>r.name&&String(r.show_on_map||'yes').toLowerCase()!=='no'&&!String(r.name).startsWith('EXAMPLE'))
   .map(r=>({...r,latitude:parseFloat(r.latitude),longitude:parseFloat(r.longitude)})).filter(r=>!isNaN(r.latitude)&&!isNaN(r.longitude));}
 let fitted=false;
-function start(rows){meets=clean(rows);buildChips();
+function start(rows){meets=clean(rows).concat(EVENTS,myEvents());buildChips();
   const now=azNow();for(const w of ['now','tonight','weekend','week']){when=w;if(meets.some(m=>inWindow(nextOccurrence(m,now),now)))break;}$('when').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.w===when));
   render();if(!fitted&&meets.length){fitted=true;map.fitBounds(L.latLngBounds(meets.map(m=>[m.latitude,m.longitude])),{paddingTopLeft:[20,170],paddingBottomRight:[20,190],maxZoom:11});}}
 try{if(localStorage.getItem('theme')==='day')$('theme').click();}catch(e){}
