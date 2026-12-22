@@ -155,6 +155,12 @@ body.profile .sheet,body.crew .sheet.tall{max-height:80vh}
 .example{width:100%;padding:12px;border-radius:12px;border:1px dashed rgba(245,158,11,.7);background:rgba(245,158,11,.08);color:#F59E0B;font-weight:600;cursor:pointer;margin-top:8px}
 .vpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vpick .chip{height:auto;min-height:34px;padding:6px 12px;white-space:normal;text-align:left}
 .preview{border:1px dashed var(--line);border-radius:16px;padding:10px;margin-top:8px}
+.gallery.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure.ph{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:12px}
+.lb-cap{color:#D5D9E0;font-size:13px;margin-top:10px}.lb-cap a{color:#fff}
+.lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:22px;border:0;background:#20242D;color:#fff;font-size:18px}
 </style>
 </head>
 <body>
@@ -616,12 +622,18 @@ function samplePhoto(seed,i){const h=hash(seed+i),car=PAL[h%PAL.length],sky=['#0
  const skyC=day?['#9CC3E6','#C9DDF0','#E8C9A7'][h%3]:sky,ground=day?'#8B8B88':'#22252B',lamp=day?'':`<circle cx="${40+h%200}" cy="30" r="40" fill="#FFD27A" opacity=".18"/><rect x="${38+h%200}" y="30" width="4" height="90" fill="#555"/>`;
  const flip=h%2?'':' transform="translate(300 0) scale(-1 1)"';
  return `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo"><rect width="300" height="300" fill="${skyC}"/>${lamp}<rect y="190" width="300" height="110" fill="${ground}"/><path d="M0 230 H300" stroke="${day?'#F4F5F7':'#3A404C'}" stroke-width="3" stroke-dasharray="20 16"/><g${flip}><path d="M30 205 L58 205 Q70 172 112 166 L152 146 Q176 140 206 146 L246 166 Q278 170 282 190 L282 205 Z" fill="${car}"/><path d="M118 166 L154 150 Q174 146 198 150 L230 166 Z" fill="#0B0F17" opacity=".85"/><circle cx="84" cy="207" r="19" fill="#0B0D11"/><circle cx="84" cy="207" r="9" fill="#9AA1AE"/><circle cx="238" cy="207" r="19" fill="#0B0D11"/><circle cx="238" cy="207" r="9" fill="#9AA1AE"/><rect x="272" y="180" width="10" height="6" rx="2" fill="#FFF3C4"/></g></svg>`;}
+const MEET_PHOTOS=[{id:'1706675804518-1c83101c73a3',by:'Michael Lock',link:'https://unsplash.com/photos/NDVjzGpJAAk'},{id:'1761312834279-60d8d371ceb3',by:'Willian Cittadin',link:'https://unsplash.com/photos/4b2TBH3n2oo'},{id:'1593280405106-e438ebe93f5b',by:'m',link:'https://unsplash.com/photos/vMneecAwo34'},{id:'1765520853246-7c455af9f73f',by:'Johann Noby',link:'https://unsplash.com/photos/Ezrbhe0mEoQ'},{id:'1588287960086-c4a332155b15',by:'Dylan Gillis',link:'https://unsplash.com/photos/V8_s30ttQTk'},{id:'1629008149868-f25b10ba225d',by:'Star',link:'https://unsplash.com/photos/Zp_mvgqMdLE'},{id:'1773749705715-0aa3ea502346',by:'Warren Valentine',link:'https://unsplash.com/photos/P3HqJdcfc5k'},{id:'1611312752514-9439fdba223d',by:'Mohammad Danish',link:'https://unsplash.com/photos/d58-X3-KZBM'},{id:'1767897008955-6a992bfd2d08',by:'Komorebi Photo',link:'https://unsplash.com/photos/wiTFh_GXXSc'},{id:'1622512641095-685bf461c92d',by:'Justin Wolff',link:'https://unsplash.com/photos/QB6P2xClHbA'},{id:'1765307639925-0d0917610a7e',by:'Joshua Koblin',link:'https://unsplash.com/photos/G7g9kqMogi8'},{id:'1571623945489-8fe3524fc905',by:'Jason Leung',link:'https://unsplash.com/photos/4BKiS_BgOwI'},{id:'1576709350718-7df53805fd9b',by:'Wassim Chouak',link:'https://unsplash.com/photos/aLRzYepldy0'},{id:'1531986627054-7f294d095acd',by:'Vinayak Sharma',link:'https://unsplash.com/photos/vgv19wm8yQ4'},{id:'1638247311144-54dec39cabc6',by:'Zachary Edmundson',link:'https://unsplash.com/photos/rmOaaRO8YxI'}];
+function poolPick(seed,n){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;const out=[];let k=h%MEET_PHOTOS.length;const step=1+(h>>>5)%(MEET_PHOTOS.length-1);while(out.length<n){const p=MEET_PHOTOS[k];if(!out.includes(p))out.push(p);k=(k+step)%MEET_PHOTOS.length;}return out;}
+function poolUrl(p,w){return`https://images.unsplash.com/photo-${p.id}?w=${w}&q=70&auto=format&fit=crop`;}
+function photoTile(p,cap){return`<figure class="ph" data-full="${poolUrl(p,1400)}" data-by="${esc(p.by)}" data-link="${p.link}"><img src="${poolUrl(p,500)}" alt="Car meet photo by ${esc(p.by)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${cap}</figcaption></figure>`;}
+function openPhoto(el){const o=document.createElement('div');o.className='lightbox';o.innerHTML=`<img src="${el.dataset.full}" alt=""><div class="lb-cap">Sample photo · <a href="${el.dataset.link}" target="_blank" rel="noopener">${esc(el.dataset.by)}</a> on Unsplash</div><button aria-label="Close photo">✕</button>`;o.onclick=e=>{if(e.target.tagName!=='A')o.remove();};document.body.appendChild(o);}
+document.addEventListener('click',e=>{const f=e.target.closest('figure.ph');if(f)openPhoto(f);});
 function gallery(m){
  const real=String(m.photo_link||'').split(/[,\s]+/).filter(u=>/^https?:\/\//.test(u)).slice(0,3);
  const ago=['4 min ago','12 min ago','26 min ago'];
  const tiles=real.length?real.map((u,i)=>`<figure><img src="${esc(u)}" alt="Photo from ${esc(m.name)}" loading="lazy"><figcaption>${ago[i]}</figcaption></figure>`).join('')
-  :[0,1,2].map(i=>`<figure>${samplePhoto(m.name,i)}<figcaption>Sample · ${ago[i]}</figcaption></figure>`).join('');
- return `<div class="sec"><b>Live photos</b><span>${real.length?'From the meet':'Sample photos'}</span></div><div class="gallery">${tiles}</div>`;}
+  :poolPick(m.name,3).map((p,i)=>photoTile(p,ago[i])).join('');
+ return `<div class="sec"><b>Live photos</b><span>${real.length?'From the meet':'Sample photos · tap to view'}</span></div><div class="gallery">${tiles}</div>`;}
 
 // ===== Crew tab (demo crew until accounts exist) =====
 let tab='map';
@@ -822,6 +834,7 @@ function openEvent(m,opts={}){mode='event';selected=null;
  ${team.length?`<div class="sec"><b>Hosted by</b></div><div class="team">${team.map(([n,role])=>`<div><span class="tav">${initials(n)}</span><b>${esc(n)}</b><span>${esc(role||'')}</span></div>`).join('')}</div>`:''}
  ${m.about?`<div class="sec"><b>About</b></div>${lines(m.about).map(p=>`<p class="p" style="color:var(--ink)">${esc(p)}</p>`).join('')}`:''}
  ${m.highlights?`<div class="sec"><b>Highlights</b></div><ul class="hl">${lines(m.highlights).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
+ ${opts.preview?'':`<div class="sec"><b>${m.id==='supra-reveal'?'From past Supras of the Valley meets':'Photos'}</b><span>Sample · tap to view</span></div><div class="gallery six">${poolPick(m.id||m.name,6).map(p=>photoTile(p,'📷 '+esc(p.by))).join('')}</div>`}
  ${sched.length?`<div class="sec"><b>Schedule</b></div><div class="sched">${sched.map(([t,w])=>`<div><span>${esc(t)}</span><b>${esc(w||'')}</b></div>`).join('')}</div>`:''}
  ${vendors.length?`<div class="sec"><b>Vendors</b><span>${vendors.length}</span></div><div class="vend">${vendors.map(([c,n,who])=>`<div><span class="vi">${VENDOR_ICON[c]||'•'}</span><span class="vc">${esc(c)}</span><b>${esc(n||'')}</b>${who?`<span class="vw">${esc(who)}</span>`:''}</div>`).join('')}</div>`:''}
  ${m.rules?`<div class="sec"><b>House rules</b></div><ul class="rules">${lines(m.rules).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
