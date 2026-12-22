@@ -67,6 +67,7 @@ button,input,a{font-family:inherit}
 .leaflet-control-attribution{font-size:10px;background:rgba(0,0,0,.4)!important;color:#ccc!important}
 .leaflet-control-attribution a{color:#ddd!important}
 .leaflet-control-zoom{display:none}
+.leaflet-bottom{bottom:var(--sheetH,120px)}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 </style>
 </head>
@@ -421,7 +422,7 @@ const DEMO = [
 ];
 const DAYS=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
 const COLORS={large:'#F43F5E',medium:'#FACC15',small:'#34D399'};
-let meets=[],when='now',scene='All',query='',selected=null,view='list';
+let meets=[],when='now',scene='All',query='',selected=null,view='map';
 const $=id=>document.getElementById(id);
 
 // --- time helpers (Arizona time, no daylight saving)
@@ -445,9 +446,12 @@ function fmt(o){if(!o)return'';const now=azNow();if(o.start<=now&&o.end>now)retu
 function colorFor(m,o){const now=azNow();if(!(o&&o.start<=now&&o.end>now))return'#6B7280';return COLORS[(m.usual_size||'').toLowerCase()]||'#34D399';}
 
 // --- map
-const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([33.45,-112.0],9);
-const tiles={night:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',day:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'};
-let layer=L.tileLayer(tiles.night,{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+const map=L.map('map',{zoomControl:false,attributionControl:true,maxZoom:16}).setView([33.45,-112.0],9);
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+const tiles={night:['World_Dark_Gray_Base','World_Dark_Gray_Reference'],day:['World_Light_Gray_Base','World_Light_Gray_Reference']};
+const ATTR='Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+function makeLayer(mode){return L.layerGroup(tiles[mode].map((n,i)=>L.tileLayer(ESRI+n+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:i?'':ATTR})));}
+let layer=makeLayer('night').addTo(map);
 const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:60,iconCreateFunction:c=>{const ms=c.getAllChildMarkers();const hot=ms.some(x=>x.options.hot==='#F43F5E')?'#F43F5E':ms.some(x=>x.options.hot==='#FACC15')?'#FACC15':ms.some(x=>x.options.hot==='#34D399')?'#34D399':'#9AA1AE';return L.divIcon({html:`<div class="cl" style="background:${hot}">${c.getChildCount()}</div>`,className:'marker-cluster-custom',iconSize:[46,46]});}});
 map.addLayer(cluster);
 let me=null;
@@ -487,7 +491,7 @@ function showCard(){const m=selected,o=nextOccurrence(m,azNow());
   ${m.host_instagram?`<p class="p">Host: <a href="https://instagram.com/${esc(String(m.host_instagram).replace('@',''))}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(m.host_instagram)}</a></p>`:''}
   <div class="btns"><button class="btn primary" id="nav">Navigate</button>${m.source_link?`<a class="btn" href="${esc(m.source_link)}" target="_blank" rel="noopener">See post</a>`:''}</div></div>`;
   $('back').onclick=()=>{selected=null;render();};$('nav').onclick=()=>navigate(m);placeLegend();}
-function placeLegend(){requestAnimationFrame(()=>{$('legend').style.bottom=($('sheet').offsetHeight+12)+'px';});}
+function placeLegend(){requestAnimationFrame(()=>{const h=$('sheet').offsetHeight;$('legend').style.bottom=(h+12)+'px';document.documentElement.style.setProperty('--sheetH',h+'px');});}
 
 // --- navigation hand-off
 function links(m){const ll=m.latitude+','+m.longitude,q=encodeURIComponent(m.address||m.name);return{apple:`https://maps.apple.com/?daddr=${ll}&q=${q}`,google:`https://www.google.com/maps/dir/?api=1&destination=${ll}`,waze:`https://waze.com/ul?ll=${ll}&navigate=yes`};}
@@ -500,7 +504,7 @@ $('navCancel').onclick=()=>$('navModal').classList.remove('open');
 // --- controls
 $('when').querySelectorAll('button').forEach(b=>b.onclick=()=>{when=b.dataset.w;$('when').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));selected=null;render();});
 $('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();selected=null;render();});
-$('theme').onclick=()=>{document.body.classList.toggle('day');const day=document.body.classList.contains('day');map.removeLayer(layer);layer=L.tileLayer(day?tiles.day:tiles.night,{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);try{localStorage.setItem('theme',day?'day':'night');}catch(e){}};
+$('theme').onclick=()=>{document.body.classList.toggle('day');const day=document.body.classList.contains('day');map.removeLayer(layer);layer=makeLayer(day?'day':'night').addTo(map);try{localStorage.setItem('theme',day?'day':'night');}catch(e){}};
 $('locate').onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];map.setView(me,11);L.circleMarker(me,{radius:8,color:'#fff',weight:2,fillColor:'#60A5FA',fillOpacity:1}).addTo(map);render();},()=>{},{enableHighAccuracy:true,timeout:8000});};
 function buildChips(){const set=new Set();meets.forEach(m=>String(m.scene||'').split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>set.add(s)));
   $('chips').innerHTML=['All',...set].map(s=>`<button class="chip${s===scene?' on':''}">${esc(s)}</button>`).join('');
