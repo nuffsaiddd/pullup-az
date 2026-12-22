@@ -102,7 +102,7 @@ body.crew .dest{height:40px;margin:2px 0 8px}
 body.profile .sheet,body.crew .sheet.tall{max-height:80vh}
 .pf-hero{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--panel2);margin-bottom:10px}
 .pf-hero img,.pf-hero svg{width:100%;height:100%;object-fit:cover;display:block}
-.pf-av{position:absolute;left:12px;bottom:-1px;transform:translateY(40%);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px 'Space Grotesk',sans-serif;color:#111;box-shadow:0 0 0 4px var(--panel)}
+.pf-av{position:absolute;left:12px;bottom:0;transform:translateY(45%);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px 'Space Grotesk',sans-serif;color:#111;box-shadow:0 0 0 4px var(--panel)}
 .pf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:22px}
 .pf-head h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px}
 .pf-sub{font-size:13px;color:var(--muted)}
@@ -575,7 +575,7 @@ function hash(t){let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;ret
 function samplePhoto(seed,i){const h=hash(seed+i),car=PAL[h%PAL.length],sky=['#0B1220','#1B2436','#2A1E2E'][h%3],day=/coffee|am/i.test(seed)&&i!==2;
  const skyC=day?['#9CC3E6','#C9DDF0','#E8C9A7'][h%3]:sky,ground=day?'#8B8B88':'#22252B',lamp=day?'':`<circle cx="${40+h%200}" cy="30" r="40" fill="#FFD27A" opacity=".18"/><rect x="${38+h%200}" y="30" width="4" height="90" fill="#555"/>`;
  const flip=h%2?'':' transform="translate(300 0) scale(-1 1)"';
- return `<svg viewBox="0 0 300 300" role="img" aria-label="Sample photo"><rect width="300" height="300" fill="${skyC}"/>${lamp}<rect y="190" width="300" height="110" fill="${ground}"/><path d="M0 230 H300" stroke="${day?'#F4F5F7':'#3A404C'}" stroke-width="3" stroke-dasharray="20 16"/><g${flip}><path d="M30 205 L58 205 Q70 172 112 166 L152 146 Q176 140 206 146 L246 166 Q278 170 282 190 L282 205 Z" fill="${car}"/><path d="M118 166 L154 150 Q174 146 198 150 L230 166 Z" fill="#0B0F17" opacity=".85"/><circle cx="84" cy="207" r="19" fill="#0B0D11"/><circle cx="84" cy="207" r="9" fill="#9AA1AE"/><circle cx="238" cy="207" r="19" fill="#0B0D11"/><circle cx="238" cy="207" r="9" fill="#9AA1AE"/><rect x="272" y="180" width="10" height="6" rx="2" fill="#FFF3C4"/></g></svg>`;}
+ return `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo"><rect width="300" height="300" fill="${skyC}"/>${lamp}<rect y="190" width="300" height="110" fill="${ground}"/><path d="M0 230 H300" stroke="${day?'#F4F5F7':'#3A404C'}" stroke-width="3" stroke-dasharray="20 16"/><g${flip}><path d="M30 205 L58 205 Q70 172 112 166 L152 146 Q176 140 206 146 L246 166 Q278 170 282 190 L282 205 Z" fill="${car}"/><path d="M118 166 L154 150 Q174 146 198 150 L230 166 Z" fill="#0B0F17" opacity=".85"/><circle cx="84" cy="207" r="19" fill="#0B0D11"/><circle cx="84" cy="207" r="9" fill="#9AA1AE"/><circle cx="238" cy="207" r="19" fill="#0B0D11"/><circle cx="238" cy="207" r="9" fill="#9AA1AE"/><rect x="272" y="180" width="10" height="6" rx="2" fill="#FFF3C4"/></g></svg>`;}
 function gallery(m){
  const real=String(m.photo_link||'').split(/[,\s]+/).filter(u=>/^https?:\/\//.test(u)).slice(0,3);
  const ago=['4 min ago','12 min ago','26 min ago'];
@@ -663,7 +663,7 @@ function renderProfile(p,isMe){
  const canSeeBuild=isMe||p.buildPublic;
  const hero=p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.car)}">`:samplePhoto(p.car||p.name,1);
  $('sheet').innerHTML=`<div class="handle"></div>${isMe?'':'<button class="back" id="pfBack">‹ Back to crew</button>'}
- <div class="pf-hero">${hero}<div class="pf-av" style="background:${p.color||'#FF7A45'}">${initials(p.name)}</div></div>
+ <div style="position:relative"><div class="pf-hero">${hero}</div><div class="pf-av" style="background:${p.color||'#FF7A45'}">${initials(p.name)}</div></div>
  <div class="pf-head"><div><h2>${esc(p.car||'Your car')}</h2>
   <div class="pf-sub">${esc(p.name||'')}${p.city?' · '+esc(p.city):''}${p.handle?` · <a href="https://instagram.com/${encodeURIComponent(p.handle.replace('@',''))}" target="_blank" rel="noopener">@${esc(p.handle.replace('@',''))}</a>`:''}</div></div>
   ${isMe?'<button class="edit" id="pfEdit">Edit</button>':''}</div>
