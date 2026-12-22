@@ -673,7 +673,7 @@ function gallery(m){
 // ===== Live crowds, Who's here, check-ins and rewards (demo) =====
 let liveDemo=true;try{liveDemo=localStorage.getItem('liveDemo')!=='off';}catch(e){}
 const T0=Date.now();
-function seeded(seed){let h=hash(String(seed))||1;return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296;};}
+function seeded(seed){let h=(Math.imul(hash(String(seed))||1,2654435761)>>>0)||1;const nx=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296;};for(let i=0;i<6;i++)nx();return nx;}
 const FIRST=['Andre','Lena','Priya','Tom','Jay','Carlos','Mia','Devon','Ari','Sofia','Nate','Jess','Omar','Tyler','Kenji','Rosa','Luis','Brooke','Malik','Hana','Eli','Vic','Dani','Rico','Tess','Marco','Ivy','Sean','Nico','Leah','Zack','Gabe','Remy','Kat','Drew','Yuki','Bri','Max','Cam','Jo'];
 const CARS={
  BMW:['2016 BMW M3 (F80)','2021 BMW M4 Competition','2003 BMW M3 (E46)','2019 BMW M2 Competition','2011 BMW 1M','1991 BMW M3 (E30)','2024 BMW M3 Touring','2015 BMW M4 (F82)'],
@@ -699,7 +699,7 @@ function attendees(m){const r=seeded('a'+m.name),pool=carPool(m),n=crowd(m),out=
   out.push({id:'g'+i,name,car,handle:'demo_'+name.toLowerCase()+Math.floor(r()*90+10),city:['Phoenix','Scottsdale','Mesa','Tempe','Chandler','Glendale','Gilbert','Peoria'][Math.floor(r()*8)]+', AZ',status:['Daily','Weekend toy','Show car','Track car','Project in progress'][Math.floor(r()*5)],meets:Math.floor(r()*60)+1,color:AVC[i%AVC.length],demo:true,buildPublic:r()>.4,build:'',shows:'',mins,showCar:r()>.85});}
  out.sort((a,b)=>a.mins-b.mins);
  if(typeof crewDest!=='undefined'&&crewDest===m)crew.members.filter(x=>x.at&&PROFILES[x.id]).forEach(x=>out.unshift({...PROFILES[x.id],mins:Math.floor(r()*20)+2,crew:true}));
- const extra=arrivals[m.name]||0;for(let i=0;i<Math.min(extra,6);i++){const rr=seeded('x'+m.name+i);const name=FIRST[Math.floor(rr()*FIRST.length)];out.unshift({id:'x'+i,name,car:pool[Math.floor(rr()*pool.length)],handle:'demo_'+name.toLowerCase(),city:'Phoenix, AZ',status:'Weekend toy',meets:Math.floor(rr()*30)+1,color:AVC[(i+3)%AVC.length],demo:true,buildPublic:false,mins:0});}
+ const extra=arrivals[m.name]||0;for(let i=0;i<Math.min(extra,6);i++){const rr=seeded('arrival #'+(extra-i)+' at '+m.name);const name=FIRST[Math.floor(rr()*FIRST.length)];out.unshift({id:'x'+i,name,car:pool[Math.floor(rr()*pool.length)],handle:'demo_'+name.toLowerCase(),city:'Phoenix, AZ',status:'Weekend toy',meets:Math.floor(rr()*30)+1,color:AVC[(i+3)%AVC.length],demo:true,buildPublic:false,mins:0});}
  if(isCheckedIn(m)){const me=myProfile();out.unshift({...me,me:true,mins:Math.max(0,Math.round((Date.now()-myCheckin(m).t)/60000))});}
  return out;}
 function ago(mins){return mins<1?'just pulled up':mins<60?mins+' min ago':Math.floor(mins/60)+' hr ago';}
