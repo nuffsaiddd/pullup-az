@@ -105,6 +105,7 @@ body.profile .sheet,body.crew .sheet.tall{max-height:80vh}
 .pf-av{position:absolute;left:12px;bottom:0;transform:translateY(45%);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px 'Space Grotesk',sans-serif;color:#111;box-shadow:0 0 0 4px var(--panel)}
 .pf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:36px}
 .pf-head h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px}
+.pf-credit{position:absolute;right:8px;top:8px;padding:3px 8px;border-radius:8px;background:rgba(13,15,19,.75);color:#D5D9E0;font-size:11px}.pf-credit a{color:#fff}
 .pf-sub{font-size:13px;color:var(--muted)}
 .pf-sub a{color:var(--accent);text-decoration:none;font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -643,14 +644,14 @@ if(share.on)startSharing();
 
 
 // ===== Profiles (saved on this phone until accounts exist) =====
-const DEFAULT_ME={id:'me',name:'Joel',handle:'f82_nuffsaiddd',city:'Scottsdale, AZ',car:'BMW M4 (F82)',color:'#FF7A45',photo:'',status:'Weekend toy',
+const DEFAULT_ME={id:'me',sample:'https://images.unsplash.com/photo-1658558195433-1af533e3309c?w=1000&q=70&auto=format&fit=crop',credit:'Borislav Ivanov',creditLink:'https://unsplash.com/photos/3ncaRPsKwn8',name:'Joel',handle:'f82_nuffsaiddd',city:'Scottsdale, AZ',car:'BMW M4 (F82)',color:'#FF7A45',photo:'',status:'Weekend toy',
  buildPublic:true,build:'Turbos: Upgraded twin turbos\nCharge pipes: Upgraded aluminum\nIntercooler: CSF charge-air cooler\nExhaust: Downpipes, valved exhaust\nTune: Stage 2+, E50 blend',
  shows:'',nextMod:'',askMe:'',meets:0};
 const PROFILES={
- mr:{id:'mr',name:'Marcus',handle:'demo_marcus',city:'Glendale, AZ',car:'2002 Nissan Skyline GT-R (R34)',color:'#FF7A45',status:'Show car',buildPublic:true,build:'Engine: RB26, single turbo\nPower: 650 whp\nWheels: Volk TE37 18 in\nSuspension: Coilovers',shows:'Wekfest, 2025, Show car\nFuelFest, 2024, Award: Best JDM\nJapanese Classic Car Show, 2024, Attended',nextMod:'Carbon hood',askMe:'Importing a car from Japan',meets:31,demo:true},
- dt:{id:'dt',name:'Dee',handle:'demo_dee',city:'Mesa, AZ',car:'2019 Porsche 911 GT3',color:'#A78BFA',status:'Track car',buildPublic:true,build:'Exhaust: Akrapovic titanium\nWheels: Forged centre-lock\nBrakes: PCCB',shows:'Rennsport Reunion, 2023, Attended\nCars & Coffee Scottsdale, 2025, Show car',nextMod:'Track alignment',askMe:'Track days at Inde Motorsports Ranch',meets:44,demo:true},
- kj:{id:'kj',name:'Kai',handle:'demo_kai',city:'Tempe, AZ',car:'2023 Toyota GR86',color:'#60A5FA',status:'Project in progress',buildPublic:false,build:'Supercharger kit\nCoilovers',shows:'',nextMod:'',askMe:'Autocross',meets:12,demo:true},
- sl:{id:'sl',name:'Sam',handle:'demo_sam',city:'Gilbert, AZ',car:'1969 Chevrolet Camaro SS',color:'#6B7280',status:'Weekend toy',buildPublic:true,build:'Engine: LS3 swap\nTransmission: Tremec 6-speed',shows:'Goodguys Spring Nationals, 2025, Show car',nextMod:'Interior',askMe:'LS swaps',meets:19,demo:true}};
+ mr:{id:'mr',sample:'https://images.unsplash.com/photo-1692478444989-e72c8c424873?w=1000&q=70&auto=format&fit=crop',credit:'theLine',creditLink:'https://unsplash.com/photos/vb2DKoQnmUI',name:'Marcus',handle:'demo_marcus',city:'Glendale, AZ',car:'2002 Nissan Skyline GT-R (R34)',color:'#FF7A45',status:'Show car',buildPublic:true,build:'Engine: RB26, single turbo\nPower: 650 whp\nWheels: Volk TE37 18 in\nSuspension: Coilovers',shows:'Wekfest, 2025, Show car\nFuelFest, 2024, Award: Best JDM\nJapanese Classic Car Show, 2024, Attended',nextMod:'Carbon hood',askMe:'Importing a car from Japan',meets:31,demo:true},
+ dt:{id:'dt',sample:'https://images.unsplash.com/photo-1777518998156-81da54398cf7?w=1000&q=70&auto=format&fit=crop',credit:'Roman',creditLink:'https://unsplash.com/photos/KGXraiX_Ih8',name:'Dee',handle:'demo_dee',city:'Mesa, AZ',car:'2019 Porsche 911 GT3',color:'#A78BFA',status:'Track car',buildPublic:true,build:'Exhaust: Akrapovic titanium\nWheels: Forged centre-lock\nBrakes: PCCB',shows:'Rennsport Reunion, 2023, Attended\nCars & Coffee Scottsdale, 2025, Show car',nextMod:'Track alignment',askMe:'Track days at Inde Motorsports Ranch',meets:44,demo:true},
+ kj:{id:'kj',sample:'https://images.unsplash.com/photo-1680552380941-7f1dbc12b37f?w=1000&q=70&auto=format&fit=crop',credit:'Nathan Marquardt',creditLink:'https://unsplash.com/photos/cuFZCLxf7KA',name:'Kai',handle:'demo_kai',city:'Tempe, AZ',car:'2023 Toyota GR86',color:'#60A5FA',status:'Project in progress',buildPublic:false,build:'Supercharger kit\nCoilovers',shows:'',nextMod:'',askMe:'Autocross',meets:12,demo:true},
+ sl:{id:'sl',sample:'https://images.unsplash.com/photo-1584751092539-fa97e9f4e95d?w=1000&q=70&auto=format&fit=crop',credit:'Roger Starnes Sr',creditLink:'https://unsplash.com/photos/GXpxLKGdGf8',name:'Sam',handle:'demo_sam',city:'Gilbert, AZ',car:'1969 Chevrolet Camaro SS',color:'#6B7280',status:'Weekend toy',buildPublic:true,build:'Engine: LS3 swap\nTransmission: Tremec 6-speed',shows:'Goodguys Spring Nationals, 2025, Show car',nextMod:'Interior',askMe:'LS swaps',meets:19,demo:true}};
 function myProfile(){try{const p=JSON.parse(localStorage.getItem('myProfile')||'null');if(p)return{...DEFAULT_ME,...p};}catch(e){}return{...DEFAULT_ME};}
 function saveMyProfile(p){try{localStorage.setItem('myProfile',JSON.stringify(p));return true;}catch(e){alert('Could not save. The photo may be too large.');return false;}}
 function initials(n){return String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();}
@@ -661,9 +662,10 @@ function renderProfile(p,isMe){
  const showCount=shows.filter(x=>!/^attended$/i.test(x.kind)).length;
  const build=lines(p.build);
  const canSeeBuild=isMe||p.buildPublic;
- const hero=p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.car)}">`:samplePhoto(p.car||p.name,1);
+ const src=p.photo||p.sample;const hero=src?`<img src="${esc(src)}" alt="${esc(p.car)}" onerror="this.replaceWith(document.createRange().createContextualFragment(samplePhoto('x',1)))">`:samplePhoto(p.car||p.name,1);
+ const credit=!p.photo&&p.sample?`<div class="pf-credit">${isMe?'Sample photo until you add yours · ':''}Photo: <a href="${esc(p.creditLink)}" target="_blank" rel="noopener">${esc(p.credit)}</a> on Unsplash</div>`:'';
  $('sheet').innerHTML=`<div class="handle"></div>${isMe?'':'<button class="back" id="pfBack">‹ Back to crew</button>'}
- <div style="position:relative"><div class="pf-hero">${hero}</div><div class="pf-av" style="background:${p.color||'#FF7A45'}">${initials(p.name)}</div></div>
+ <div style="position:relative"><div class="pf-hero">${hero}${credit}</div><div class="pf-av" style="background:${p.color||'#FF7A45'}">${initials(p.name)}</div></div>
  <div class="pf-head"><div><h2>${esc(p.car||'Your car')}</h2>
   <div class="pf-sub">${esc(p.name||'')}${p.city?' · '+esc(p.city):''}${p.handle?` · <a href="https://instagram.com/${encodeURIComponent(p.handle.replace('@',''))}" target="_blank" rel="noopener">@${esc(p.handle.replace('@',''))}</a>`:''}</div></div>
   ${isMe?'<button class="edit" id="pfEdit">Edit</button>':''}</div>
