@@ -589,7 +589,7 @@ function showCard(){const m=selected,o=nextOccurrence(m,azNow());
   ${m.host_instagram?`<p class="p">Host: <a href="https://instagram.com/${esc(String(m.host_instagram).replace('@',''))}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(m.host_instagram)}</a></p>`:''}
   <div class="btns"><button class="btn primary" id="nav">Navigate</button>${m.source_link?`<a class="btn" href="${esc(m.source_link)}" target="_blank" rel="noopener">See post</a>`:''}</div></div>`;
   $('back').onclick=()=>{selected=null;render();};$('nav').onclick=()=>navigate(m);placeLegend();}
-function placeLegend(){requestAnimationFrame(()=>{const h=$('sheet').offsetHeight+document.querySelector('.tabs').offsetHeight;$('legend').style.bottom=(h+12)+'px';document.documentElement.style.setProperty('--sheetH',h+'px');});}
+function placeLegend(){requestAnimationFrame(()=>{$('legend').style.display=(tab!=='map'||mode)?'none':'';const h=$('sheet').offsetHeight+document.querySelector('.tabs').offsetHeight;$('legend').style.bottom=(h+12)+'px';document.documentElement.style.setProperty('--sheetH',h+'px');});}
 
 // --- navigation hand-off
 function links(m){const ll=m.latitude+','+m.longitude,q=encodeURIComponent(m.address||m.name);return{apple:`https://maps.apple.com/?daddr=${ll}&q=${q}`,google:`https://www.google.com/maps/dir/?api=1&destination=${ll}`,waze:`https://waze.com/ul?ll=${ll}&navigate=yes`};}
