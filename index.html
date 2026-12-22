@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pull Up · Arizona car meets</title>
+<meta name="description" content="Every car meet in Arizona on one live map.">
+<meta name="theme-color" content="#0D0F13">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F13;--panel:#171A21;--panel2:#20242D;--line:#2F3541;--ink:#F4F5F7;--muted:#9AA1AE;--accent:#FF5A1F;--accentInk:#160700;--red:#F43F5E;--yellow:#FACC15;--green:#34D399;--grey:#6B7280}
+body.day{--bg:#F6F4EF;--panel:#FFFFFF;--panel2:#F1EEE8;--line:#D9D4CA;--ink:#16181D;--muted:#5F6672}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,a{font-family:inherit}
+#map{position:fixed;inset:0;z-index:0;background:var(--bg)}
+.top{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:500;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center}
+.search{flex:1;min-width:0;height:46px;border-radius:23px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
+.iconbtn{flex-shrink:0;width:46px;height:46px;border-radius:23px;background:var(--panel);border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:3px}
+.seg button{flex:1;height:36px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--accent);background:rgba(255,90,31,.15);color:var(--accent);font-weight:600}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:600;background:var(--panel);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));max-height:70vh;overflow-y:auto;transition:max-height .25s}
+.handle{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheethead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sheethead h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px}
+.toggle{display:flex;background:var(--panel2);border-radius:18px;padding:3px}
+.toggle button{height:30px;padding:0 12px;border:0;border-radius:15px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.toggle button.on{background:var(--ink);color:var(--bg)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--panel2);cursor:pointer}
+.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:15px}
+.meta span{font-size:13px;color:var(--muted)}
+.go{flex-shrink:0;width:46px;height:46px;border-radius:23px;border:0;background:var(--accent);color:var(--accentInk);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.card h2{margin:4px 0;font-family:'Space Grotesk',sans-serif;font-size:24px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600;background:var(--panel2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tags span{font-size:12px;padding:4px 8px;border-radius:8px;background:var(--panel2)}
+.p{margin:6px 0;font-size:14px;color:var(--muted);line-height:1.45}
+.photo{width:100%;max-height:200px;object-fit:cover;border-radius:14px;margin:8px 0}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;height:50px;border-radius:25px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.back{border:0;background:transparent;color:var(--accent);font-size:14px;font-weight:600;padding:6px 0;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:900;background:rgba(5,6,8,.6);display:none;align-items:flex-end}
+.modal.open{display:flex}
+.modal .box{width:100%;background:var(--panel);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.modal h3{margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:19px}
+.legend{position:fixed;right:12px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.legend div{display:flex;align-items:center;gap:6px}
+.empty{padding:16px 4px;color:var(--muted);font-size:14px}
+/* pins */
+.pin{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;box-shadow:0 0 0 3px var(--bg),0 0 0 9px rgba(255,255,255,.08)}
+.marker-cluster-custom{background:transparent}
+.cl{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#160700;box-shadow:0 0 0 3px var(--bg),0 0 0 11px rgba(255,90,31,.25)}
+.leaflet-control-attribution{font-size:10px;background:rgba(0,0,0,.4)!important;color:#ccc!important}
+.leaflet-control-attribution a{color:#ddd!important}
+.leaflet-control-zoom{display:none}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of car meets"></div>
+
+<div class="top">
+  <div class="row">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search meets or cities" aria-label="Search meets or cities"></label>
+    <button class="iconbtn" id="locate" aria-label="Show my location"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button class="iconbtn" id="theme" aria-label="Switch day or night mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+  </div>
+  <div class="seg" id="when" role="group" aria-label="When">
+    <button data-w="now" class="on">Now</button><button data-w="tonight">Tonight</button><button data-w="weekend">Weekend</button><button data-w="week">This week</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Scene"></div>
+</div>
+
+<div class="legend" id="legend" aria-label="Pin colours"><div><span class="dot" style="background:var(--red)"></span>Big</div><div><span class="dot" style="background:var(--yellow)"></span>Medium</div><div><span class="dot" style="background:var(--green)"></span>Small</div><div><span class="dot" style="background:var(--grey)"></span>Later</div></div>
+
+<section class="sheet" id="sheet" aria-live="polite"></section>
+
+<div class="modal" id="navModal" role="dialog" aria-modal="true" aria-labelledby="navTitle">
+  <div class="box">
+    <h3 id="navTitle">Open directions in</h3>
+    <a class="btn" id="navApple" target="_blank" rel="noopener">Apple Maps</a>
+    <a class="btn" id="navGoogle" target="_blank" rel="noopener">Google Maps</a>
+    <a class="btn" id="navWaze" target="_blank" rel="noopener">Waze</a>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);padding:6px 2px"><input type="checkbox" id="remember" checked> Remember my choice</label>
+    <button class="btn" id="navCancel">Cancel</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+// ===== Settings: paste your published Google Sheet CSV link here =====
+const SHEET_CSV_URL = '';
+const SUGGEST_LINK = ''; // e.g. a Google Form link for "Suggest a meet"
+// Demo meets shown until the sheet link is added. Not real events.
+const DEMO = [
+ {name:'Demo: Scottsdale Night Meet',repeats:'weekly',day:'Saturday',start_time:'7:00 PM',end_time:'11:00 PM',address:'Scottsdale, AZ',latitude:33.4942,longitude:-111.9261,scene:'Euro; Exotics',usual_size:'large',notes:'Demo pin. Add your real meets in the Google Sheet.'},
+ {name:'Demo: Glendale Tuner Night',repeats:'weekly',day:'Friday',start_time:'8:00 PM',end_time:'11:00 PM',address:'Glendale, AZ',latitude:33.5387,longitude:-112.1860,scene:'JDM',usual_size:'medium'},
+ {name:'Demo: Mesa Cars & Coffee',repeats:'weekly',day:'Sunday',start_time:'7:00 AM',end_time:'10:00 AM',address:'Mesa, AZ',latitude:33.4152,longitude:-111.8315,scene:'Cars & Coffee',usual_size:'medium'},
+ {name:'Demo: Tempe Muscle Meet',repeats:'weekly',day:'Thursday',start_time:'7:00 PM',end_time:'10:00 PM',address:'Tempe, AZ',latitude:33.4255,longitude:-111.9400,scene:'Muscle; Trucks',usual_size:'small'},
+ {name:'Demo: Tucson Night Cruise',repeats:'weekly',day:'Saturday',start_time:'8:00 PM',end_time:'11:00 PM',address:'Tucson, AZ',latitude:32.2226,longitude:-110.9747,scene:'JDM; Euro',usual_size:'medium'}
+];
+const DAYS=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const COLORS={large:'#F43F5E',medium:'#FACC15',small:'#34D399'};
+let meets=[],when='now',scene='All',query='',selected=null,view='list';
+const $=id=>document.getElementById(id);
+
+// --- time helpers (Arizona time, no daylight saving)
+function azNow(){const s=new Date().toLocaleString('en-US',{timeZone:'America/Phoenix'});return new Date(s);}
+function parseTime(t){if(!t)return null;const m=String(t).trim().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0);const ap=(m[3]||'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;return h*60+mi;}
+function nextOccurrence(m,now){
+  const start=parseTime(m.start_time)??19*60, end=parseTime(m.end_time)??(start+180);
+  const dur=end>start?end-start:end+1440-start;
+  const rep=(m.repeats||'weekly').toLowerCase();
+  if(rep==='once'&&m.date){const d=new Date(m.date+'T00:00:00');if(isNaN(d))return null;const s=new Date(d.getTime()+start*60000);return {start:s,end:new Date(s.getTime()+dur*60000)};}
+  const di=DAYS.indexOf(String(m.day||'').trim().toLowerCase());if(di<0)return null;
+  for(let k=-1;k<14;k++){const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()+k);if(d.getDay()!==di)continue;const s=new Date(d.getTime()+start*60000),e=new Date(s.getTime()+dur*60000);if(e>now)return {start:s,end:e};}
+  return null;
+}
+function inWindow(o,now){if(!o)return false;const day=new Date(now);day.setHours(0,0,0,0);
+  if(when==='now')return o.start<=now&&o.end>now;
+  if(when==='tonight'){const lim=new Date(day);lim.setDate(lim.getDate()+1);lim.setHours(4);return o.end>now&&o.start<lim;}
+  if(when==='weekend'){const dow=day.getDay();const sat=new Date(day);sat.setDate(day.getDate()+((6-dow+7)%7)-(dow===0?6:0));const fri=new Date(sat);fri.setDate(sat.getDate()-1);fri.setHours(16);const mon=new Date(sat);mon.setDate(sat.getDate()+2);return o.end>now&&o.start>=fri&&o.start<mon||o.start<=now&&o.end>now&&(dow===0||dow===6);}
+  const wk=new Date(day);wk.setDate(day.getDate()+7);return o.end>now&&o.start<wk;}
+function fmt(o){if(!o)return'';const now=azNow();if(o.start<=now&&o.end>now)return'Happening now · till '+o.end.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return o.start.toLocaleDateString('en-US',{weekday:'short'})+' '+o.start.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+function colorFor(m,o){const now=azNow();if(!(o&&o.start<=now&&o.end>now))return'#6B7280';return COLORS[(m.usual_size||'').toLowerCase()]||'#34D399';}
+
+// --- map
+const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([33.45,-112.0],9);
+const tiles={night:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',day:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'};
+let layer=L.tileLayer(tiles.night,{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:60,iconCreateFunction:c=>{const ms=c.getAllChildMarkers();const hot=ms.some(x=>x.options.hot==='#F43F5E')?'#F43F5E':ms.some(x=>x.options.hot==='#FACC15')?'#FACC15':ms.some(x=>x.options.hot==='#34D399')?'#34D399':'#9AA1AE';return L.divIcon({html:`<div class="cl" style="background:${hot}">${c.getChildCount()}</div>`,className:'marker-cluster-custom',iconSize:[46,46]});}});
+map.addLayer(cluster);
+let me=null;
+
+function visible(){const now=azNow();return meets.map(m=>({m,o:nextOccurrence(m,now)})).filter(x=>x.o&&inWindow(x.o,now))
+ .filter(x=>scene==='All'||String(x.m.scene||'').toLowerCase().includes(scene.toLowerCase()))
+ .filter(x=>!query||(x.m.name+' '+x.m.address).toLowerCase().includes(query))
+ .sort((a,b)=>me?dist(a.m)-dist(b.m):a.o.start-b.o.start);}
+function dist(m){if(!me)return 0;const R=3959,toR=Math.PI/180,dl=(m.latitude-me[0])*toR,dg=(m.longitude-me[1])*toR;const a=Math.sin(dl/2)**2+Math.cos(me[0]*toR)*Math.cos(m.latitude*toR)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
+function miles(m){return me?dist(m).toFixed(1)+' mi · ':'';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function render(){
+  cluster.clearLayers();const v=visible();
+  v.forEach(({m,o})=>{const c=colorFor(m,o);const mk=L.marker([m.latitude,m.longitude],{hot:c,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${c};color:#111">${o.start<=azNow()?'●':''}</div>`,iconSize:[36,36]})});mk.on('click',()=>{selected=m;showCard();});cluster.addLayer(mk);});
+  if(selected)showCard();else showList(v);
+}
+function showList(v){
+  const label={now:'live now',tonight:'tonight',weekend:'this weekend',week:'this week'}[when];
+  $('sheet').innerHTML=`<div class="handle"></div><div class="sheethead"><h1>${v.length} meet${v.length===1?'':'s'} ${label}</h1><div class="toggle"><button id="vMap" class="${view==='map'?'on':''}">Map</button><button id="vList" class="${view==='list'?'on':''}">List</button></div></div>`+
+   (view==='list'?(v.length?`<ul class="list">${v.map(({m,o},i)=>`<li class="item" data-i="${i}"><span class="dot" style="background:${colorFor(m,o)}"></span><span class="meta"><b>${esc(m.name)}</b><span>${miles(m)}${fmt(o)}${m.scene?' · '+esc(m.scene):''}</span></span><button class="go" data-go="${i}" aria-label="Navigate to ${esc(m.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></li>`).join('')}</ul>`:`<div class="empty">No meets ${label}. Try Tonight or This week.</div>`)+
+   `<div class="btns">${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><p class="note">Pin colour shows how big a meet usually gets. Live crowd counts are coming soon.</p>`:'');
+  $('sheet').querySelectorAll('.item').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.go'))return;selected=v[+el.dataset.i].m;map.setView([selected.latitude,selected.longitude],14);showCard();}));
+  $('sheet').querySelectorAll('.go').forEach(el=>el.addEventListener('click',()=>navigate(v[+el.dataset.go].m)));
+  $('vMap').onclick=()=>{view='map';render();};$('vList').onclick=()=>{view='list';render();};
+  placeLegend();
+}
+function showCard(){const m=selected,o=nextOccurrence(m,azNow());
+  $('sheet').innerHTML=`<div class="handle"></div><button class="back" id="back">‹ All meets</button><div class="card">
+  <span class="pill"><span class="dot" style="background:${colorFor(m,o)}"></span>${fmt(o)||'Not scheduled'}</span>
+  <h2>${esc(m.name)}</h2>
+  <p class="p">${esc(m.address)}${me?' · '+dist(m).toFixed(1)+' mi':''}</p>
+  <p class="p">${esc(m.repeats||'')} ${esc(m.day||m.date||'')} · ${esc(m.start_time||'')}${m.end_time?' to '+esc(m.end_time):''}</p>
+  ${m.scene?`<div class="tags">${String(m.scene).split(';').map(s=>`<span>${esc(s.trim())}</span>`).join('')}</div>`:''}
+  ${m.photo_link?`<img class="photo" src="${esc(m.photo_link)}" alt="">`:''}
+  ${m.notes?`<p class="p">${esc(m.notes)}</p>`:''}
+  ${m.host_instagram?`<p class="p">Host: <a href="https://instagram.com/${esc(String(m.host_instagram).replace('@',''))}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(m.host_instagram)}</a></p>`:''}
+  <div class="btns"><button class="btn primary" id="nav">Navigate</button>${m.source_link?`<a class="btn" href="${esc(m.source_link)}" target="_blank" rel="noopener">See post</a>`:''}</div></div>`;
+  $('back').onclick=()=>{selected=null;render();};$('nav').onclick=()=>navigate(m);placeLegend();}
+function placeLegend(){requestAnimationFrame(()=>{$('legend').style.bottom=($('sheet').offsetHeight+12)+'px';});}
+
+// --- navigation hand-off
+function links(m){const ll=m.latitude+','+m.longitude,q=encodeURIComponent(m.address||m.name);return{apple:`https://maps.apple.com/?daddr=${ll}&q=${q}`,google:`https://www.google.com/maps/dir/?api=1&destination=${ll}`,waze:`https://waze.com/ul?ll=${ll}&navigate=yes`};}
+function navigate(m){const l=links(m);let pref=null;try{pref=localStorage.getItem('navApp');}catch(e){}
+  if(pref&&l[pref]){window.open(l[pref],'_blank');return;}
+  $('navApple').href=l.apple;$('navGoogle').href=l.google;$('navWaze').href=l.waze;$('navModal').classList.add('open');}
+[['navApple','apple'],['navGoogle','google'],['navWaze','waze']].forEach(([id,k])=>$(id).addEventListener('click',()=>{if($('remember').checked){try{localStorage.setItem('navApp',k);}catch(e){}}$('navModal').classList.remove('open');}));
+$('navCancel').onclick=()=>$('navModal').classList.remove('open');
+
+// --- controls
+$('when').querySelectorAll('button').forEach(b=>b.onclick=()=>{when=b.dataset.w;$('when').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));selected=null;render();});
+$('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();selected=null;render();});
+$('theme').onclick=()=>{document.body.classList.toggle('day');const day=document.body.classList.contains('day');map.removeLayer(layer);layer=L.tileLayer(day?tiles.day:tiles.night,{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);try{localStorage.setItem('theme',day?'day':'night');}catch(e){}};
+$('locate').onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];map.setView(me,11);L.circleMarker(me,{radius:8,color:'#fff',weight:2,fillColor:'#60A5FA',fillOpacity:1}).addTo(map);render();},()=>{},{enableHighAccuracy:true,timeout:8000});};
+function buildChips(){const set=new Set();meets.forEach(m=>String(m.scene||'').split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>set.add(s)));
+  $('chips').innerHTML=['All',...set].map(s=>`<button class="chip${s===scene?' on':''}">${esc(s)}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{scene=b.textContent;buildChips();selected=null;render();});}
+
+// --- data
+function clean(rows){return rows.filter(r=>r.name&&String(r.show_on_map||'yes').toLowerCase()!=='no'&&!String(r.name).startsWith('EXAMPLE'))
+  .map(r=>({...r,latitude:parseFloat(r.latitude),longitude:parseFloat(r.longitude)})).filter(r=>!isNaN(r.latitude)&&!isNaN(r.longitude));}
+function start(rows){meets=clean(rows);buildChips();
+  const now=azNow();for(const w of ['now','tonight','weekend','week']){when=w;if(meets.some(m=>inWindow(nextOccurrence(m,now),now)))break;}$('when').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.w===when));
+  render();}
+try{if(localStorage.getItem('theme')==='day')$('theme').click();}catch(e){}
+if(SHEET_CSV_URL){Papa.parse(SHEET_CSV_URL,{download:true,header:true,skipEmptyLines:true,complete:r=>start(r.data),error:()=>start(DEMO)});}else{start(DEMO);}
+window.addEventListener('resize',placeLegend);
+setInterval(render,5*60*1000);
+</script>
+</body>
+</html>
