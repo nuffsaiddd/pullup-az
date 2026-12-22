@@ -7,6 +7,13 @@
 <meta name="description" content="Every car meet in Arizona on one live map.">
 <meta name="theme-color" content="#0D0F13">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pull Up">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,6 +216,35 @@ figure.ph{cursor:zoom-in}
 .sc-line{position:absolute;left:40px;right:40px;height:2px;background:#FF5A1F;box-shadow:0 0 12px #FF5A1F;top:40px;animation:scan 2s ease-in-out infinite alternate}
 @keyframes scan{to{top:calc(100% - 70px)}}
 .added{text-align:center;margin:6px 0}.added .ok{width:56px;height:56px;border-radius:50%;background:var(--green);color:#062;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.bellbtn{position:relative}.bellbtn i{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#F43F5E;color:#fff;font:800 11px Inter,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--bg)}
+#onb{position:fixed;inset:0;z-index:3000;background:radial-gradient(120% 80% at 50% 0%,#2A1A14,#0D0F13 60%);color:#F4F5F7;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;transition:opacity .35s}
+#onb.out{opacity:0}
+.splash{margin:auto;text-align:center;animation:pop .6s ease}.splash img{border-radius:24px;box-shadow:0 10px 40px rgba(255,90,31,.35)}.splash h1{font:700 38px 'Space Grotesk',sans-serif;letter-spacing:.08em;margin:18px 0 4px}.splash p{color:#9AA1AE;margin:0}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.onb-skip{align-self:flex-end;border:0;background:transparent;color:#9AA1AE;font-weight:600;font-size:15px;cursor:pointer;padding:6px}
+.onb-slide{margin:auto 0;text-align:center;animation:pop .4s ease}.onb-slide h2{font:700 30px 'Space Grotesk',sans-serif;margin:22px 0 8px}.onb-slide p{color:#B8BEC9;font-size:16px;line-height:1.5;margin:0 auto;max-width:320px}
+.onb-dots{display:flex;gap:6px;justify-content:center;margin:20px 0}.onb-dots span{width:8px;height:8px;border-radius:4px;background:#3A404C;transition:width .2s}.onb-dots .on{width:24px;background:#FF5A1F}
+.onb-next{width:100%;flex:0 0 auto}
+.oa{position:relative;height:240px;border-radius:24px;background:#171A21;border:1px solid #2F3541;overflow:hidden;max-width:340px;margin:0 auto}
+.oa-map{background:linear-gradient(135deg,#1B1F28,#12151B)}.oa-map::before{content:'';position:absolute;inset:0;background-image:linear-gradient(#232836 1px,transparent 1px),linear-gradient(90deg,#232836 1px,transparent 1px);background-size:34px 34px;opacity:.7}
+.op{position:absolute;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px 'Space Grotesk',sans-serif;color:#111;box-shadow:0 0 0 3px #0D0F13,0 0 0 10px rgba(255,255,255,.07);animation:pop .5s ease both}
+.ostar{position:absolute;left:44%;top:44%;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#1A1200;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 0 3px #0D0F13}
+.oa-who{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;text-align:left}.oa-who div{display:flex;align-items:center;gap:10px;background:#20242D;border-radius:12px;padding:8px 10px}.oa-who b{flex:1;font-size:14px}.oa-who small{color:#9AA1AE;font-size:11px}
+.oa-crew .crewav{position:absolute}.oa-crew svg{position:absolute;inset:0;height:100%}.oa-crew small{position:absolute;background:#20242D;padding:4px 8px;border-radius:8px;font-size:12px}
+.oa-perk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.oa-perk div:not(.rw-pts){background:#20242D;border-radius:12px;padding:8px 14px;font-size:14px}
+.onb-form{max-width:420px;width:100%;margin:0 auto}.onb-form h2,.onb-perm h2{font:700 28px 'Space Grotesk',sans-serif;margin:10px 0 4px}
+.onb-form .form input{background:#20242D;border-color:#2F3541;color:#F4F5F7}.onb-form .form label{color:#9AA1AE}
+.onb-photo{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:18px;border:2px dashed #3A404C;background:#171A21;overflow:hidden;cursor:pointer;margin:12px 0 4px}
+.onb-photo span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:30px;color:#9AA1AE}.onb-photo b{font-size:14px}.onb-photo img{width:100%;height:100%;object-fit:cover}
+.onb-perm{margin:auto 0;text-align:center;display:flex;flex-direction:column;gap:10px;max-width:380px;align-self:center}.onb-perm p{color:#B8BEC9;line-height:1.5;margin:0 0 8px}.onb-perm .btn{flex:0 0 auto;width:100%}
+.pi{width:84px;height:84px;border-radius:50%;background:#20242D;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto}.pi.done{background:#34D399;color:#062;font-weight:800}
+.ntl{list-style:none;margin:4px 0;padding:0}
+.nt{display:flex;gap:10px;align-items:center;padding:10px 8px;border-radius:12px;cursor:pointer}.nt.new{background:rgba(255,90,31,.08)}.nt.new .meta b::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF5A1F;margin-left:6px;vertical-align:middle}
+.ni{width:38px;height:38px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.nt .meta{flex:1;min-width:0}.nt .meta b{display:block;font-size:14px}.nt .meta span{font-size:12px;color:var(--muted)}
+.nprow{padding:8px 0;border-top:1px solid var(--line)}
+.toast{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2500;display:flex;gap:10px;align-items:center;padding:12px;border-radius:18px;background:rgba(32,36,45,.96);backdrop-filter:blur(10px);color:#F4F5F7;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(-140%);transition:transform .35s ease;cursor:pointer;max-width:520px;margin:0 auto}
+.toast.in{transform:none}.toast .meta b{display:block;font-size:14px}.toast .meta span{font-size:12px;color:#B8BEC9}.toast .ni{background:#2F3541}
 </style>
 </head>
 <body>
@@ -219,6 +255,7 @@ figure.ph{cursor:zoom-in}
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="Search meets or cities" aria-label="Search meets or cities"></label>
     <button class="iconbtn" id="locate" aria-label="Show my location"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button class="iconbtn bellbtn" id="bell" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21a2 2 0 004 0"/></svg><i style="display:none">0</i></button>
     <button class="iconbtn" id="theme" aria-label="Switch day or night mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
   </div>
   <div class="seg" id="when" role="group" aria-label="When">
@@ -828,6 +865,85 @@ function showSearch(){crewSub(`<div class="sheethead"><h1>Find by Instagram</h1>
   $('sfRes').innerHTML=`<ul class="wholist"><li><span class="crewav" style="background:${p.color}">${initials(p.name)}</span><span class="meta"><b>@${esc(h)}</b><span>${esc(p.car)} · demo result</span></span><button class="edit" id="sfAdd">Add</button></li></ul>`;
   $('sfAdd').onclick=()=>{addFriend(p,'search');friendAdded(p);};};});}
 
+// ===== Welcome flow + notifications (demo) =====
+const ONB_SLIDES=[
+ {t:'Every meet, live',d:'Every car meet in Arizona on one map. Pins light up as people pull in.',art:'map'},
+ {t:'See who\'s there',d:'Check the cars that are already there before you make the drive.',art:'who'},
+ {t:'Roll with your crew',d:'Share your ETA with your crew only, and see when they arrive.',art:'crew'},
+ {t:'Earn as you pull up',d:'Check in for points, badges and perks from spots near the meet.',art:'perk'}];
+function onbArt(k){
+ if(k==='map')return`<div class="oa oa-map"><span class="op" style="left:18%;top:30%;background:#F43F5E">112</span><span class="op" style="left:58%;top:18%;background:#FACC15">41</span><span class="op" style="left:66%;top:60%;background:#34D399">14</span><span class="op" style="left:30%;top:66%;background:#FACC15">37</span><span class="ostar">★</span></div>`;
+ if(k==='who')return`<div class="oa oa-who">${[['A','#22D3EE','1998 Supra Turbo','just pulled up'],['L','#F472B6','GR Supra 3.0','2 min ago'],['M','#FF7A45','Skyline GT-R R34','5 min ago'],['D','#A78BFA','911 GT3','9 min ago']].map(([i,c,car,t])=>`<div><span class="crewav" style="background:${c}">${i}</span><b>${car}</b><small>${t}</small></div>`).join('')}</div>`;
+ if(k==='crew')return`<div class="oa oa-crew"><svg viewBox="0 0 300 180" width="100%"><path d="M40 140 Q150 40 250 60" stroke="#FF7A45" stroke-width="3" stroke-dasharray="8 7" fill="none"/><path d="M60 40 Q160 120 250 60" stroke="#60A5FA" stroke-width="3" stroke-dasharray="8 7" fill="none"/></svg><span class="crewav" style="background:#FF7A45;left:8%;top:68%">MR</span><span class="crewav" style="background:#60A5FA;left:14%;top:12%">KJ</span><span class="op" style="left:78%;top:24%;background:#F43F5E">★</span><small style="left:46%;top:76%">Marcus · 12 min</small></div>`;
+ return`<div class="oa oa-perk"><div class="rw-pts">+75</div><div>🏁 First pull-up</div><div>☕ Free drip coffee · 0.3 mi</div></div>`;}
+function showWelcome(force){if(!force){try{if(localStorage.getItem('onboarded'))return;}catch(e){}}
+ const o=document.createElement('div');o.id='onb';document.body.appendChild(o);let i=-1;const me=myProfile();let photo=me.photo||'';
+ const done=()=>{try{localStorage.setItem('onboarded','1');}catch(e){}o.classList.add('out');setTimeout(()=>{o.remove();},350);setTimeout(()=>pushToast({i:'👋',t:'Welcome to Pull Up',d:'Tap the bell any time to see what\'s happening.'}),900);};
+ const draw=()=>{
+  if(i===-1){o.innerHTML=`<div class="splash"><img src="icon-192.png" alt="" width="104" height="104"><h1>PULL UP</h1><p>Arizona's car meets, live.</p></div>`;setTimeout(()=>{i=0;draw();},1500);return;}
+  if(i<ONB_SLIDES.length){const s=ONB_SLIDES[i];o.innerHTML=`<button class="onb-skip" id="oSkip">Skip</button><div class="onb-slide">${onbArt(s.art)}<h2>${s.t}</h2><p>${s.d}</p></div>
+   <div class="onb-dots">${ONB_SLIDES.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div><button class="btn primary onb-next" id="oNext">${i===ONB_SLIDES.length-1?'Set up my car':'Next'}</button>`;
+   $('oNext').onclick=()=>{i++;draw();};$('oSkip').onclick=()=>{i=ONB_SLIDES.length;draw();};
+   let x0=null;o.ontouchstart=e=>{x0=e.touches[0].clientX;};o.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(dx<-50&&i<ONB_SLIDES.length){i++;draw();}else if(dx>50&&i>0){i--;draw();}x0=null;};return;}
+  o.ontouchstart=o.ontouchend=null;
+  if(i===ONB_SLIDES.length){o.innerHTML=`<div class="onb-form"><h2>Set up your car</h2><p class="p">This is your card at every meet. You can change it later.</p>
+   <label class="onb-photo" id="oPh">${photo?`<img src="${esc(photo)}" alt="">`:'<span>📸<b>Add a photo of your car</b></span>'}<input type="file" accept="image/*" id="oFile" hidden></label>
+   <form class="form" id="oForm"><label>Your name <input name="name" value="${esc(me.name)}" required autocomplete="given-name"></label>
+   <label>Instagram <input name="handle" value="${esc(me.handle)}" placeholder="yourhandle" autocapitalize="off"></label>
+   <label>Your car <input name="car" value="${esc(me.car)}" placeholder="2015 BMW M4" required></label>
+   <label>City <input name="city" value="${esc(me.city)}" placeholder="Scottsdale, AZ"></label>
+   <button class="btn primary" style="width:100%;margin-top:8px">Continue</button></form></div>`;
+   $('oFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,1000/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.8);$('oPh').innerHTML=`<img src="${photo}" alt=""><input type="file" accept="image/*" id="oFile" hidden>`;URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(f);};
+   $('oForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);saveMyProfile({...me,photo,name:f.get('name'),handle:String(f.get('handle')||'').replace('@','').trim(),car:f.get('car'),city:f.get('city')});i++;draw();};return;}
+  if(i===ONB_SLIDES.length+1){o.innerHTML=`<div class="onb-perm"><div class="pi">📍</div><h2>Find meets near you</h2><p>Pull Up uses your location to sort meets by distance and to check you in. Your crew only sees you when you turn sharing on.</p>
+   <button class="btn primary" id="oLoc">Turn on location</button><button class="back" id="oLocNo">Not now</button></div>`;
+   $('oLoc').onclick=()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{me_set(p);},()=>{},{timeout:8000});i++;draw();};$('oLocNo').onclick=()=>{i++;draw();};return;}
+  if(i===ONB_SLIDES.length+2){o.innerHTML=`<div class="onb-perm"><div class="pi">🔔</div><h2>Know when it's popping</h2><p>Get a heads-up when your crew arrives, a meet you saved hits Full send, or a host approves you.</p>
+   <button class="btn primary" id="oNot">Turn on notifications</button><button class="back" id="oNotNo">Not now</button><p class="note">Demo. Real push alerts come with the phone app.</p></div>`;
+   $('oNot').onclick=()=>{try{localStorage.setItem('notifOn','1');}catch(e){}i++;draw();};$('oNotNo').onclick=()=>{i++;draw();};return;}
+  const p=myProfile();o.innerHTML=`<div class="onb-perm"><div class="pi done">✓</div><h2>You're in, ${esc(p.name||'driver')}</h2><p>Your ${esc(p.car||'car')} is ready. ${meets.filter(m=>!m.featured).length} meets on the map right now.</p><button class="btn primary" id="oGo">Let's pull up</button></div>`;
+  $('oGo').onclick=done;};
+ draw();}
+function me_set(p){try{me=[p.coords.latitude,p.coords.longitude];render();}catch(e){}}
+// notifications
+function notifState(){try{return JSON.parse(localStorage.getItem('notifRead')||'{}');}catch(e){return{};}}
+function notifList(){const now=Date.now(),mins=n=>now-n*60000;const live=meets.filter(m=>!m.featured);const hot=live.slice().sort((a,b)=>crowd(b)-crowd(a));
+ const a=[];if(crewDest&&crew.members.some(x=>x.at))a.push({id:'n_crew_dee',i:'🟢',t:`Dee is at ${crewDest.name}`,d:'Your crew is starting to arrive.',at:mins(3),go:()=>tabTo('crew')});
+ if(hot[0])a.push({id:'n_hot_'+hot[0].name,i:'🔥',t:`${hot[0].name} just hit Full send`,d:`${crowd(hot[0])} cars and counting.`,at:mins(7),go:()=>openMeet(hot[0])});
+ const rq=REQUESTS.filter(r=>!JSON.parse(localStorage.getItem('reqDone')||'[]').includes(r.id));rq.forEach((r,k)=>a.push({id:'n_rq_'+r.id,i:'👋',t:`${r.name} wants to add you`,d:`${r.car} · ${r.via}`,at:mins(25+k*40),go:()=>{tabTo('crew');setTimeout(showAddFriends,50);}}));
+ const sup=meets.find(m=>m.id==='supra-reveal');if(sup){const r=rsvp(sup.id);a.push(r&&r.status==='approved'?{id:'n_sup_ok',i:'🎟️',t:'You\'re approved for Supra Built Reveal',d:'Your pass and the full address are ready.',at:mins(50),go:()=>openEvent(sup)}:{id:'n_sup',i:'★',t:'New featured event: Supra Built Reveal',d:'Invite only · 80 spots · Feb 20',at:mins(90),go:()=>openEvent(sup)});}
+ if(hot[2])a.push({id:'n_heat_'+hot[2].name,i:'🟡',t:`${hot[2].name} is heating up`,d:'Close to you and filling fast.',at:mins(140),go:()=>openMeet(hot[2])});
+ const c=checkins();if(c.length)a.push({id:'n_pts',i:'🏆',t:`You've earned ${points()} points`,d:'Check your badges on your profile.',at:Math.max(...c.map(x=>x.t)),go:()=>tabTo('profile')});
+ a.push({id:'n_wk',i:'📅',t:'Weekend roundup is live',d:`${live.length} meets across the Valley this weekend.`,at:mins(60*20),go:()=>{tabTo('map');}});
+ return a.sort((x,y)=>y.at-x.at);}
+function unread(){const r=notifState();return notifList().filter(n=>!r[n.id]).length;}
+function updateBell(){const b=$('bell');if(!b)return;const n=unread();b.querySelector('i').textContent=n;b.querySelector('i').style.display=n?'':'none';}
+function openMeet(m){tabTo('map');setTimeout(()=>{selected=m;map.setView([m.latitude,m.longitude],14);showCard();},60);}
+function timeAgo(t){const m=Math.round((Date.now()-t)/60000);return m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d';}
+const NOTIF_PREFS=[['crew','Crew arrivals'],['hot','Meets hitting Full send near me'],['friends','Friend requests'],['hosts','Hosts and crews I follow'],['events','Event approvals and updates']];
+function showNotifs(){if(tab!=='map')tabTo('map');mode='notif';$('sheet').classList.add('event');const list=notifList(),r=notifState();let prefs={};try{prefs=JSON.parse(localStorage.getItem('notifPrefs')||'{}');}catch(e){}
+ const day=24*3600e3,today=list.filter(n=>Date.now()-n.at<day),older=list.filter(n=>Date.now()-n.at>=day);
+ const row=(n,k)=>`<li class="nt${r[n.id]?'':' new'}" data-n="${k}"><span class="ni">${n.i}</span><span class="meta"><b>${esc(n.t)}</b><span>${esc(n.d)}</span></span><span class="wt">${timeAgo(n.at)}</span></li>`;
+ $('sheet').innerHTML=`<div class="handle"></div><button class="back" id="ntBack">‹ Back to map</button><div class="sheethead"><h1>Notifications</h1><button class="edit" id="ntRead">Mark all read</button></div>
+ ${today.length?`<div class="sec"><b>Today</b></div><ul class="ntl">${today.map(n=>row(n,list.indexOf(n))).join('')}</ul>`:''}
+ ${older.length?`<div class="sec"><b>Earlier</b></div><ul class="ntl">${older.map(n=>row(n,list.indexOf(n))).join('')}</ul>`:''}
+ <div class="sec"><b>Send me alerts for</b></div>${NOTIF_PREFS.map(([k,l])=>`<div class="srow nprow"><span class="t"><b style="font-size:14px">${l}</b></span><button class="switch" role="switch" aria-checked="${prefs[k]!==false}" data-p="${k}" aria-label="${l}"><span></span></button></div>`).join('')}
+ <p class="note">Demo alerts. Real push notifications come with the phone app.</p>`;
+ const close=()=>{mode=null;$('sheet').classList.remove('event');render();updateBell();};
+ $('ntBack').onclick=close;
+ $('ntRead').onclick=()=>{const s=notifState();list.forEach(n=>s[n.id]=1);try{localStorage.setItem('notifRead',JSON.stringify(s));}catch(e){}showNotifs();updateBell();};
+ $('sheet').querySelectorAll('[data-n]').forEach(li=>li.onclick=()=>{const n=list[+li.dataset.n];const s=notifState();s[n.id]=1;try{localStorage.setItem('notifRead',JSON.stringify(s));}catch(e){}mode=null;$('sheet').classList.remove('event');updateBell();n.go();});
+ $('sheet').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prefs[b.dataset.p]=b.getAttribute('aria-checked')!=='true';try{localStorage.setItem('notifPrefs',JSON.stringify(prefs));}catch(e){}b.setAttribute('aria-checked',prefs[b.dataset.p]);});
+ $('sheet').scrollTop=0;placeLegend();}
+function pushToast(n){const el=document.createElement('div');el.className='toast';el.innerHTML=`<span class="ni">${n.i}</span><span class="meta"><b>${esc(n.t)}</b><span>${esc(n.d)}</span></span>`;document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('in'));
+ el.onclick=()=>{el.remove();if(n.go)n.go();};setTimeout(()=>{el.classList.remove('in');setTimeout(()=>el.remove(),400);},5000);}
+// a live push now and then while the live demo is on
+setInterval(()=>{if(!liveDemo||document.hidden||document.getElementById('onb'))return;let on=true;try{on=localStorage.getItem('notifOn')==='1';}catch(e){}if(!on)return;
+ const live=meets.filter(m=>!m.featured);if(!live.length)return;const m=live[Math.floor(Math.random()*live.length)];const n=crowd(m);
+ const opts=[{i:n>=60?'🔥':'🟡',t:`${m.name} is ${n>=60?'Full send':'heating up'}`,d:`${n} cars there right now. Tap to see who's there.`,go:()=>openMeet(m)}];
+ if(crewDest)opts.push({i:'🟢',t:`${['Marcus','Kai','Dee'][Math.floor(Math.random()*3)]} is 5 min out`,d:`Heading to ${crewDest.name}`,go:()=>tabTo('crew')});
+ pushToast(opts[Math.floor(Math.random()*opts.length)]);},45000);
+
 // ===== Crew tab (demo crew until accounts exist) =====
 let tab='map';
 const crewLayer=L.layerGroup().addTo(map);
@@ -926,8 +1042,8 @@ function renderProfile(p,isMe,back){
  ${canSeeBuild&&build.length?build.map(l=>{const i=l.indexOf(':');return i>0?`<div class="kv"><span>${esc(l.slice(0,i))}</span><span>${esc(l.slice(i+1).trim())}</span></div>`:`<div class="kv"><span>Mod</span><span>${esc(l)}</span></div>`;}).join(''):canSeeBuild?'<p class="p">No build details yet.</p>':'<div class="locked"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Build kept private by the owner</div>'}
  <div class="sec"><b>Show car history</b><span>${shows.length} event${shows.length===1?'':'s'}</span></div>
  ${shows.length?shows.map(x=>{const [c,b]=showBadge(x.kind);return `<div class="kv"><span style="color:var(--ink)">${esc(x.ev)}${x.yr?' · '+esc(x.yr):''}</span><span class="badge" style="color:${c};background:${b}">${esc(x.kind)}</span></div>`;}).join(''):`<p class="p">${isMe?'Add events like Bimmerinvasion, FuelFest or Wekfest in Edit.':'No events yet.'}</p>`}
- ${isMe?`<div class="sec"><b>Your events</b><span>${myEvents().length}</span></div>${myEvents().map((e,i)=>`<div class="kv" data-me="${i}" style="cursor:pointer"><span style="color:var(--ink)">${esc(e.name)}</span><span>${esc(longDate(e).split(' · ')[0])} ›</span></div>`).join('')}<button class="btn primary" id="pfHost" style="width:100%;margin-top:10px">+ Host a meet</button>`:''}${isMe?'<p class="note">Your profile is saved on this phone for now. It goes online when accounts are added.</p>':'<p class="note">Demo profile.</p>'}`;
- if(isMe){$('pfEdit').onclick=()=>editProfile(p);$('pfHost').onclick=startHost;$('sheet').querySelectorAll('[data-me]').forEach(el=>el.onclick=()=>{const e=myEvents()[+el.dataset.me];const m=meets.find(x=>x.id===e.id)||e;openEvent(m);});}
+ ${isMe?`<div class="sec"><b>Your events</b><span>${myEvents().length}</span></div>${myEvents().map((e,i)=>`<div class="kv" data-me="${i}" style="cursor:pointer"><span style="color:var(--ink)">${esc(e.name)}</span><span>${esc(longDate(e).split(' · ')[0])} ›</span></div>`).join('')}<button class="btn primary" id="pfHost" style="width:100%;margin-top:10px">+ Host a meet</button>`:''}${isMe?'<button class="back" id="pfWelcome" style="display:block;margin:10px auto 0">Replay the welcome screens</button>':''}${isMe?'<p class="note">Your profile is saved on this phone for now. It goes online when accounts are added.</p>':'<p class="note">Demo profile.</p>'}`;
+ if(isMe){$('pfEdit').onclick=()=>editProfile(p);$('pfHost').onclick=startHost;$('pfWelcome').onclick=()=>showWelcome(true);$('sheet').querySelectorAll('[data-me]').forEach(el=>el.onclick=()=>{const e=myEvents()[+el.dataset.me];const m=meets.find(x=>x.id===e.id)||e;openEvent(m);});}
  if(!isMe)$('pfBack').onclick=()=>{$('sheet').classList.remove('tall');back?back.fn():renderCrewSheet();};
  $('sheet').scrollTop=0;placeLegend();}
 function editProfile(p){
@@ -1173,6 +1289,7 @@ function start(rows){meets=clean(rows).concat(EVENTS,myEvents());buildChips();
   render();if(!fitted&&meets.length){fitted=true;map.fitBounds(L.latLngBounds(meets.map(m=>[m.latitude,m.longitude])),{paddingTopLeft:[20,170],paddingBottomRight:[20,190],maxZoom:11});}}
 try{if(localStorage.getItem('theme')==='day')$('theme').click();}catch(e){}
 if(SHEET_CSV_URL){Papa.parse(SHEET_CSV_URL,{download:true,header:true,skipEmptyLines:true,complete:r=>start(r.data),error:()=>start(DEMO)});}else{start(DEMO);}
+$('bell').onclick=showNotifs;showWelcome(new URLSearchParams(location.search).has('welcome'));updateBell();setInterval(updateBell,15000);
 window.addEventListener('resize',placeLegend);
 setInterval(render,5*60*1000);
 </script>
