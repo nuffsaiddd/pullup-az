@@ -70,6 +70,29 @@ button,input,a{font-family:inherit}
 .leaflet-control-zoom{display:none}
 .leaflet-bottom{bottom:var(--sheetH,120px)}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+.sheet{bottom:calc(60px + env(safe-area-inset-bottom))!important;padding-bottom:14px!important}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:700;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);display:flex}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.tabs button.on{color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.gallery figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:var(--panel2)}
+.gallery figure img,.gallery figure svg{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:6px;bottom:6px;padding:2px 6px;border-radius:6px;background:rgba(13,15,19,.8);color:#F4F5F7;font-size:11px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.sec b{font-size:14px}.sec span{font-size:12px;color:var(--muted)}
+.crewav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#111;box-shadow:0 0 0 3px var(--bg)}
+.share{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.share.on{border-color:rgba(255,90,31,.6)}
+.srow{display:flex;align-items:center;gap:10px}
+.srow .t{flex:1}.srow .t b{display:block;font-size:15px}.srow .t span{font-size:12px;color:var(--muted)}
+.switch{width:52px;height:32px;border-radius:16px;border:0;padding:3px;background:#3A404C;display:flex;cursor:pointer}
+.switch span{width:26px;height:26px;border-radius:50%;background:#F4F5F7;transition:transform .15s}
+.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true] span{transform:translateX(20px)}
+.timers{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.dest{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:15px;padding:0 10px;margin:4px 0 10px}
+.demo{font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:8px;background:rgba(250,204,21,.16);color:#FACC15}
+.status{font-size:13px;font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -91,6 +114,10 @@ button,input,a{font-family:inherit}
 <div class="legend" id="legend" aria-label="Pin colours"><div><span class="dot" style="background:var(--red)"></span>Big</div><div><span class="dot" style="background:var(--yellow)"></span>Medium</div><div><span class="dot" style="background:var(--green)"></span>Small</div><div><span class="dot" style="background:var(--grey)"></span>Later</div></div>
 
 <section class="sheet" id="sheet" aria-live="polite"></section>
+<nav class="tabs" aria-label="Sections">
+  <button data-t="map" class="on" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
+  <button data-t="crew"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.9 4.5 4.5"/></svg>Crew</button>
+</nav>
 
 <div class="modal" id="navModal" role="dialog" aria-modal="true" aria-labelledby="navTitle">
   <div class="box">
@@ -466,6 +493,8 @@ function miles(m){return me?dist(m).toFixed(1)+' mi · ':'';}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 function render(){
+  if(tab==='crew'){renderCrew();return;}
+  crewLayer.clearLayers();
   cluster.clearLayers();const v=visible();
   v.forEach(({m,o})=>{const c=colorFor(m,o);const mk=L.marker([m.latitude,m.longitude],{hot:c,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${c};color:#111">${o.start<=azNow()?'●':''}</div>`,iconSize:[36,36]})});mk.on('click',()=>{selected=m;showCard();});cluster.addLayer(mk);});
   if(selected)showCard();else showList(v);
@@ -487,7 +516,7 @@ function showCard(){const m=selected,o=nextOccurrence(m,azNow());
   <p class="p">${esc(m.address)}${me?' · '+dist(m).toFixed(1)+' mi':''}</p>
   <p class="p">${esc(m.repeats||'')} ${esc(m.day||m.date||'')} · ${esc(m.start_time||'')}${m.end_time?' to '+esc(m.end_time):''}</p>
   ${m.scene?`<div class="tags">${String(m.scene).split(';').map(s=>`<span>${esc(s.trim())}</span>`).join('')}</div>`:''}
-  ${m.photo_link?`<img class="photo" src="${esc(m.photo_link)}" alt="">`:''}
+  ${gallery(m)}
   ${m.notes?`<p class="p">${esc(m.notes)}</p>`:''}
   ${m.host_instagram?`<p class="p">Host: <a href="https://instagram.com/${esc(String(m.host_instagram).replace('@',''))}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(m.host_instagram)}</a></p>`:''}
   <div class="btns"><button class="btn primary" id="nav">Navigate</button>${m.source_link?`<a class="btn" href="${esc(m.source_link)}" target="_blank" rel="noopener">See post</a>`:''}</div></div>`;
@@ -510,6 +539,77 @@ $('locate').onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.
 function buildChips(){const set=new Set();meets.forEach(m=>String(m.scene||'').split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>set.add(s)));
   $('chips').innerHTML=['All',...set].map(s=>`<button class="chip${s===scene?' on':''}">${esc(s)}</button>`).join('');
   $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{scene=b.textContent;buildChips();selected=null;render();});}
+
+
+// ===== Sample photos (illustrations) until real photos are added =====
+const PAL=['#E11D48','#F59E0B','#3B82F6','#10B981','#A855F7','#F4F5F7','#111827','#F97316'];
+function hash(t){let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
+function samplePhoto(seed,i){const h=hash(seed+i),car=PAL[h%PAL.length],sky=['#0B1220','#1B2436','#2A1E2E'][h%3],day=/coffee|am/i.test(seed)&&i!==2;
+ const skyC=day?['#9CC3E6','#C9DDF0','#E8C9A7'][h%3]:sky,ground=day?'#8B8B88':'#22252B',lamp=day?'':`<circle cx="${40+h%200}" cy="30" r="40" fill="#FFD27A" opacity=".18"/><rect x="${38+h%200}" y="30" width="4" height="90" fill="#555"/>`;
+ const flip=h%2?'':' transform="translate(300 0) scale(-1 1)"';
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="Sample photo"><rect width="300" height="300" fill="${skyC}"/>${lamp}<rect y="190" width="300" height="110" fill="${ground}"/><path d="M0 230 H300" stroke="${day?'#F4F5F7':'#3A404C'}" stroke-width="3" stroke-dasharray="20 16"/><g${flip}><path d="M30 205 L58 205 Q70 172 112 166 L152 146 Q176 140 206 146 L246 166 Q278 170 282 190 L282 205 Z" fill="${car}"/><path d="M118 166 L154 150 Q174 146 198 150 L230 166 Z" fill="#0B0F17" opacity=".85"/><circle cx="84" cy="207" r="19" fill="#0B0D11"/><circle cx="84" cy="207" r="9" fill="#9AA1AE"/><circle cx="238" cy="207" r="19" fill="#0B0D11"/><circle cx="238" cy="207" r="9" fill="#9AA1AE"/><rect x="272" y="180" width="10" height="6" rx="2" fill="#FFF3C4"/></g></svg>`;}
+function gallery(m){
+ const real=String(m.photo_link||'').split(/[,\s]+/).filter(u=>/^https?:\/\//.test(u)).slice(0,3);
+ const ago=['4 min ago','12 min ago','26 min ago'];
+ const tiles=real.length?real.map((u,i)=>`<figure><img src="${esc(u)}" alt="Photo from ${esc(m.name)}" loading="lazy"><figcaption>${ago[i]}</figcaption></figure>`).join('')
+  :[0,1,2].map(i=>`<figure>${samplePhoto(m.name,i)}<figcaption>Sample · ${ago[i]}</figcaption></figure>`).join('');
+ return `<div class="sec"><b>Live photos</b><span>${real.length?'From the meet':'Sample photos'}</span></div><div class="gallery">${tiles}</div>`;}
+
+// ===== Crew tab (demo crew until accounts exist) =====
+let tab='map';
+const crewLayer=L.layerGroup().addTo(map);
+const crew={name:'Night Crew',members:[
+ {id:'mr',name:'Marcus',init:'MR',color:'#FF7A45',pos:[33.5387,-112.186],sharing:true},
+ {id:'dt',name:'Dee',init:'DT',color:'#A78BFA',pos:null,sharing:true,at:true},
+ {id:'kj',name:'Kai',init:'KJ',color:'#60A5FA',pos:[33.4255,-111.94],sharing:true},
+ {id:'sl',name:'Sam',init:'SL',color:'#6B7280',pos:null,sharing:false}]};
+let crewDest=null,share={on:false,timer:'arrive'},myPos=null,watchId=null,crewMarkers={},crewTimer=null;
+try{const sv=JSON.parse(localStorage.getItem('crewShare')||'null');if(sv)share=sv;}catch(e){}
+function milesBetween(a,b){const R=3959,t=Math.PI/180,dl=(b[0]-a[0])*t,dg=(b[1]-a[1])*t;const x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+function destLL(){return crewDest?[crewDest.latitude,crewDest.longitude]:null;}
+function pickDest(){if(crewDest&&meets.includes(crewDest))return;const now=azNow();const up=meets.map(m=>({m,o:nextOccurrence(m,now)})).filter(x=>x.o).sort((a,b)=>a.o.start-b.o.start);crewDest=(up.find(x=>(x.m.usual_size||'')==='large')||up[0]||{}).m||meets[0]||null;}
+function statusOf(mem){if(!mem.sharing)return{t:'Location off',c:'var(--muted)'};const d=destLL();if(mem.at||!mem.pos||!d)return{t:'At the meet',c:'#6EE7B7'};const mi=milesBetween(mem.pos,d);if(mi<.3){mem.at=true;return{t:'At the meet',c:'#6EE7B7'};}return{t:'On the way · '+Math.max(1,Math.round(mi/30*60))+' min',c:'#FFB08F'};}
+function avatarIcon(mem){return L.divIcon({className:'',html:`<div class="crewav" style="background:${mem.color}">${mem.init}</div>`,iconSize:[34,34]});}
+function drawCrew(){crewLayer.clearLayers();crewMarkers={};const d=destLL();if(!d)return;
+ L.marker(d,{icon:L.divIcon({className:'',html:`<div class="pin" style="background:#F43F5E;color:#111">★</div>`,iconSize:[36,36]})}).addTo(crewLayer);
+ crew.members.forEach(mem=>{if(!mem.sharing)return;const p=mem.at||!mem.pos?[d[0]+.004*(mem.id.charCodeAt(0)%3-1),d[1]+.004]:mem.pos;
+  if(!mem.at&&mem.pos)crewMarkers[mem.id+'_line']=L.polyline([p,d],{color:mem.color,weight:3,dashArray:'6 6',opacity:.8}).addTo(crewLayer);
+  crewMarkers[mem.id]=L.marker(p,{icon:avatarIcon(mem)}).addTo(crewLayer);});
+ if(share.on&&myPos){crewMarkers.me=L.marker(myPos,{icon:L.divIcon({className:'',html:`<div class="crewav" style="background:#F4F5F7">You</div>`,iconSize:[34,34]})}).addTo(crewLayer);}}
+function crewStep(){const d=destLL();if(!d||tab!=='crew')return;let moved=false;
+ crew.members.forEach(mem=>{if(!mem.sharing||mem.at||!mem.pos)return;mem.pos=[mem.pos[0]+(d[0]-mem.pos[0])*.06,mem.pos[1]+(d[1]-mem.pos[1])*.06];moved=true;
+  if(crewMarkers[mem.id])crewMarkers[mem.id].setLatLng(mem.pos);if(crewMarkers[mem.id+'_line'])crewMarkers[mem.id+'_line'].setLatLngs([mem.pos,d]);
+  const el=document.getElementById('st_'+mem.id);if(el){const s=statusOf(mem);el.textContent=s.t;el.style.color=s.c;if(mem.at)drawCrew();}});
+ if(!moved){clearInterval(crewTimer);crewTimer=null;}}
+function startSharing(){if(!navigator.geolocation)return;watchId=navigator.geolocation.watchPosition(p=>{myPos=[p.coords.latitude,p.coords.longitude];drawCrew();renderCrewSheet();},()=>{},{enableHighAccuracy:true,maximumAge:15000});}
+function stopSharing(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;myPos=null;}
+function renderCrew(){cluster.clearLayers();pickDest();drawCrew();renderCrewSheet();
+ if(!crewTimer)crewTimer=setInterval(crewStep,1500);
+ const pts=[destLL(),...crew.members.filter(m=>m.sharing&&m.pos&&!m.at).map(m=>m.pos)].filter(Boolean);if(pts.length)map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[30,180],paddingBottomRight:[30,Math.min(420,window.innerHeight*.5)],maxZoom:13});}
+function renderCrewSheet(){const timers=[['arrive','Till I arrive'],['1h','1 hr'],['4h','4 hr'],['off','Till I turn it off']];
+ const opts=meets.map((m,i)=>`<option value="${i}"${m===crewDest?' selected':''}>${esc(m.name)}</option>`).join('');
+ const mine=share.on?{t:myPos&&crewDest?'On the way · '+Math.max(1,Math.round(milesBetween(myPos,destLL())/30*60))+' min':'Sharing · finding you…'}:null;
+ $('sheet').innerHTML=`<div class="handle"></div>
+ <div class="sheethead"><h1>${crew.name} <span class="demo">DEMO</span></h1><button class="toggle" id="invite" style="padding:0 12px;height:34px;border:0;color:var(--ink);font-weight:600;cursor:pointer">+ Invite</button></div>
+ <div class="share${share.on?' on':''}"><div class="srow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${share.on?'#FF7A45':'currentColor'}" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+  <span class="t"><b>${share.on?'Sharing with '+crew.name:'Location off'}</b><span>${share.on?'Only this crew can see you':'Turn on to show your ETA to the crew'}</span></span>
+  <button class="switch" role="switch" aria-checked="${share.on}" aria-label="Share my location with this crew" id="sw"><span></span></button></div>
+  ${share.on?`<div class="timers">${timers.map(([k,l])=>`<button class="chip${share.timer===k?' on':''}" data-tm="${k}">${l}</button>`).join('')}</div>`:''}</div>
+ <label style="font-size:13px;color:var(--muted)">Heading to</label><select class="dest" id="dest">${opts}</select>
+ <ul class="list">${mine?`<li class="item"><span class="crewav" style="background:#F4F5F7">You</span><span class="meta"><b>You</b></span><span class="status" style="color:#FFB08F">${mine.t}</span></li>`:''}
+ ${crew.members.map(mem=>{const s=statusOf(mem);return `<li class="item" data-m="${mem.id}"><span class="crewav" style="background:${mem.color}">${mem.init}</span><span class="meta"><b>${mem.name}</b></span><span class="status" id="st_${mem.id}" style="color:${s.c}">${s.t}</span></li>`;}).join('')}</ul>
+ <p class="note">Demo crew with simulated friends. Real friends and live sharing arrive when accounts are added.</p>`;
+ $('sw').onclick=()=>{share.on=!share.on;try{localStorage.setItem('crewShare',JSON.stringify(share));}catch(e){}share.on?startSharing():stopSharing();drawCrew();renderCrewSheet();};
+ $('sheet').querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{share.timer=b.dataset.tm;try{localStorage.setItem('crewShare',JSON.stringify(share));}catch(e){}renderCrewSheet();});
+ $('dest').onchange=e=>{crewDest=meets[+e.target.value];crew.members.forEach(m=>{if(m.id==='mr'){m.pos=[33.5387,-112.186];m.at=false;}if(m.id==='kj'){m.pos=[33.4255,-111.94];m.at=false;}});renderCrew();};
+ $('invite').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'Join my Pull Up crew',url});else{await navigator.clipboard.writeText(url);$('invite').textContent='Link copied';}}catch(e){}};
+ $('sheet').querySelectorAll('[data-m]').forEach(li=>li.onclick=()=>{const mem=crew.members.find(x=>x.id===li.dataset.m);const p=mem&&mem.sharing?(mem.at||!mem.pos?destLL():mem.pos):null;if(p)map.setView(p,13);});
+ placeLegend();}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.toggleAttribute('aria-current',x===b);});
+ $('legend').style.display=tab==='crew'?'none':'';document.querySelector('.top .seg').style.display=tab==='crew'?'none':'';$('chips').style.display=tab==='crew'?'none':'';
+ selected=null;if(tab!=='crew'&&crewTimer){clearInterval(crewTimer);crewTimer=null;}render();
+ if(tab==='map'&&meets.length)map.fitBounds(L.latLngBounds(meets.map(m=>[m.latitude,m.longitude])),{paddingTopLeft:[20,170],paddingBottomRight:[20,120],maxZoom:11});});
+if(share.on)startSharing();
 
 // --- data
 function clean(rows){return rows.filter(r=>r.name&&String(r.show_on_map||'yes').toLowerCase()!=='no'&&!String(r.name).startsWith('EXAMPLE'))
