@@ -173,7 +173,7 @@ body.profile .sheet,body.crew .sheet.tall{max-height:80vh}
   <div class="chips" id="chips" role="group" aria-label="Scene"></div>
 </div>
 
-<div class="legend" id="legend" aria-label="Pin colours"><div><span class="dot" style="background:var(--red)"></span>Big</div><div><span class="dot" style="background:var(--yellow)"></span>Medium</div><div><span class="dot" style="background:var(--green)"></span>Small</div><div><span class="dot" style="background:var(--grey)"></span>Later</div></div>
+<div class="legend" id="legend" aria-label="Pin colours"><div><span class="dot" style="background:var(--red)"></span>Poppin'</div><div><span class="dot" style="background:var(--yellow)"></span>Filling up</div><div><span class="dot" style="background:var(--green)"></span>Chill</div><div><span class="dot" style="background:var(--grey)"></span>Later</div></div>
 
 <section class="sheet" id="sheet" aria-live="polite"></section>
 <nav class="tabs" aria-label="Sections">
@@ -570,7 +570,7 @@ function showList(v){
   const label={now:'live now',tonight:'tonight',weekend:'this weekend',week:'this week'}[when];
   $('sheet').innerHTML=`<div class="handle"></div>${featured().map(({m},i)=>`<button class="feat" data-f="${i}">${m.photo?`<img src="${esc(m.photo)}" alt="">`:samplePhoto(m.name,2)}<span class="ft"><span class="fb">★ Featured · ${esc(accessLabel(m.access))}</span><b>${esc(m.name)}</b><span>${esc(longDate(m).split(' · ')[0])} · ${esc(m.venue||'')}</span></span></button>`).join('')}<div class="sheethead"><h1>${v.length} meet${v.length===1?'':'s'} ${label}</h1><div class="toggle"><button id="vMap" class="${view==='map'?'on':''}">Map</button><button id="vList" class="${view==='list'?'on':''}">List</button></div></div>`+(view==='map'?`<button class="hostline" id="hostBtn">+ Host a meet</button>`:'')+
    (view==='list'?(v.length?`<ul class="list">${v.map(({m,o},i)=>`<li class="item" data-i="${i}"><span class="dot" style="background:${colorFor(m,o)}"></span><span class="meta"><b>${esc(m.name)}</b><span>${miles(m)}${fmt(o)}${m.scene?' · '+esc(m.scene):''}</span></span><button class="go" data-go="${i}" aria-label="Navigate to ${esc(m.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></li>`).join('')}</ul>`:`<div class="empty">No meets ${label}. Try Tonight or This week.</div>`)+
-   `<div class="btns"><button class="btn" id="hostBtn">+ Host a meet</button>${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><p class="note">Pin colour shows how big a meet usually gets. Live crowd counts are coming soon.</p>`:'');
+   `<div class="btns"><button class="btn" id="hostBtn">+ Host a meet</button>${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><p class="note">Red is poppin', yellow is filling up, green is chill, grey hasn't started. Live crowd counts are coming soon.</p>`:'');
   $('sheet').querySelectorAll('.item').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.go'))return;selected=v[+el.dataset.i].m;map.setView([selected.latitude,selected.longitude],14);showCard();}));
   $('sheet').querySelectorAll('.go').forEach(el=>el.addEventListener('click',()=>navigate(v[+el.dataset.go].m)));
   $('sheet').querySelectorAll('.feat').forEach(el=>el.onclick=()=>openEvent(featured()[+el.dataset.f].m));if($('hostBtn'))$('hostBtn').onclick=startHost;
