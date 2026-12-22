@@ -161,6 +161,31 @@ figure.ph{cursor:zoom-in}
 .lightbox img{max-width:100%;max-height:78vh;border-radius:12px}
 .lb-cap{color:#D5D9E0;font-size:13px;margin-top:10px}.lb-cap a{color:#fff}
 .lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:22px;border:0;background:#20242D;color:#fff;font-size:18px}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F43F5E;margin-right:6px;vertical-align:middle;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.7)}70%{box-shadow:0 0 0 8px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+.maprow{display:flex;justify-content:space-between;align-items:center}
+.livetoggle{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:14px;height:28px;padding:0 10px;font-size:12px;font-weight:600;cursor:pointer;margin:6px 0 0}
+.livetoggle.on{color:var(--ink);border-color:rgba(244,63,94,.5)}.livetoggle:not(.on) .livedot{animation:none;background:var(--muted)}
+.crowdbar{height:8px;border-radius:4px;background:var(--line);margin:8px 0 4px;overflow:hidden}.crowdbar div{height:100%;border-radius:4px;transition:width .6s}
+.crowdlbl{font-size:12px;font-weight:700}
+.wholist{list-style:none;margin:6px 0 0;padding:0}
+.wholist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.wholist .meta{flex:1;min-width:0}.wholist .meta b{display:block;font-size:14px}.wholist .meta>span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt{font-size:11px;color:var(--muted);white-space:nowrap}
+.cb{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(255,90,31,.16);color:#FFB08F;vertical-align:middle}.cb.sc{background:rgba(250,204,21,.16);color:#FACC15}
+.arrive{font-size:13px;max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;background:rgba(244,63,94,.1);border-radius:10px}.arrive.show{max-height:60px;padding:8px 10px;margin-top:6px}
+.ci-btn{width:100%;margin:10px 0 2px;background:linear-gradient(90deg,#FF5A1F,#F59E0B);border:0;color:#160700}
+.ci{display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:10px 12px;border-radius:14px;border:1px solid rgba(52,211,153,.6);background:rgba(52,211,153,.08)}
+.ci>span:first-child{width:30px;height:30px;border-radius:50%;background:var(--green);color:#062;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ct{flex:1}.ct b{display:block;font-size:14px}.ct span{font-size:12px;color:var(--muted)}
+.perk{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);text-align:left}.perk>span:first-child{font-size:22px}
+.pt b{display:block;font-size:14px}.pt span{font-size:12px;color:var(--muted)}
+.reward .rw{background:var(--panel);color:var(--ink);border-radius:20px;padding:18px;width:min(380px,100%);text-align:center}
+.rw-pts{font:800 44px 'Space Grotesk',sans-serif;background:linear-gradient(90deg,#FF5A1F,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rw-badge{margin:8px 0;padding:8px;border-radius:12px;background:rgba(250,204,21,.12);font-size:14px}
+.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.bdg div{background:var(--panel2);border-radius:12px;padding:10px 8px;text-align:center;opacity:.45}.bdg div.on{opacity:1;box-shadow:inset 0 0 0 1px rgba(250,204,21,.5)}
+.bdg span{font-size:22px;display:block}.bdg b{display:block;font-size:12px;margin-top:4px}.bdg small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
 </style>
 </head>
 <body>
@@ -525,7 +550,8 @@ const $=id=>document.getElementById(id);
 // --- time helpers (Arizona time, no daylight saving)
 function azNow(){const s=new Date().toLocaleString('en-US',{timeZone:'America/Phoenix'});return new Date(s);}
 function parseTime(t){if(!t)return null;const m=String(t).trim().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0);const ap=(m[3]||'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;return h*60+mi;}
-function nextOccurrence(m,now){
+function nextOccurrence(m,now){if(typeof liveDemo!=='undefined'&&liveDemo&&!m.featured){const s=new Date(now.getTime()-45*60000);return{start:s,end:new Date(now.getTime()+135*60000)};}return nextOccurrenceReal(m,now);}
+function nextOccurrenceReal(m,now){
   const start=parseTime(m.start_time)??19*60, end=parseTime(m.end_time)??(start+180);
   const dur=end>start?end-start:end+1440-start;
   const rep=(m.repeats||'weekly').toLowerCase();
@@ -540,7 +566,7 @@ function inWindow(o,now){if(!o)return false;const day=new Date(now);day.setHours
   if(when==='weekend'){const dow=day.getDay();const sat=new Date(day);sat.setDate(day.getDate()+((6-dow+7)%7)-(dow===0?6:0));const fri=new Date(sat);fri.setDate(sat.getDate()-1);fri.setHours(16);const mon=new Date(sat);mon.setDate(sat.getDate()+2);return o.end>now&&o.start>=fri&&o.start<mon||o.start<=now&&o.end>now&&(dow===0||dow===6);}
   const wk=new Date(day);wk.setDate(day.getDate()+7);return o.end>now&&o.start<wk;}
 function fmt(o){if(!o)return'';const now=azNow();if(o.start<=now&&o.end>now)return'Happening now · till '+o.end.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return o.start.toLocaleDateString('en-US',{weekday:'short'})+' '+o.start.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
-function colorFor(m,o){const now=azNow();if(!(o&&o.start<=now&&o.end>now))return'#6B7280';return COLORS[(m.usual_size||'').toLowerCase()]||'#34D399';}
+function colorFor(m,o){const now=azNow();if(!(o&&o.start<=now&&o.end>now))return'#6B7280';return crowdColor(crowd(m));}
 
 // --- map
 const map=L.map('map',{zoomControl:false,attributionControl:true,maxZoom:16}).setView([33.45,-112.0],9);
@@ -569,17 +595,18 @@ function render(){
   if(tab==='profile'){cluster.clearLayers();crewLayer.clearLayers();renderProfile(myProfile(),true);return;}
   crewLayer.clearLayers();
   cluster.clearLayers();const v=visible();
-  v.forEach(({m,o})=>{const c=colorFor(m,o);const mk=L.marker([m.latitude,m.longitude],{hot:c,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${c};color:#111">${o.start<=azNow()?'●':''}</div>`,iconSize:[36,36]})});mk.on('click',()=>{selected=m;showCard();});cluster.addLayer(mk);});
+  v.forEach(({m,o})=>{const c=colorFor(m,o);const mk=L.marker([m.latitude,m.longitude],{hot:c,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${c};color:#111">${o.start<=azNow()?crowd(m):''}</div>`,iconSize:[36,36]})});mk.on('click',()=>{selected=m;showCard();});cluster.addLayer(mk);});
   if(selected)showCard();else showList(v);
 }
 function showList(v){
   const label={now:'live now',tonight:'tonight',weekend:'this weekend',week:'this week'}[when];
-  $('sheet').innerHTML=`<div class="handle"></div>${featured().map(({m},i)=>`<button class="feat" data-f="${i}">${m.photo?`<img src="${esc(m.photo)}" alt="">`:samplePhoto(m.name,2)}<span class="ft"><span class="fb">★ Featured · ${esc(accessLabel(m.access))}</span><b>${esc(m.name)}</b><span>${esc(longDate(m).split(' · ')[0])} · ${esc(m.venue||'')}</span></span></button>`).join('')}<div class="sheethead"><h1>${v.length} meet${v.length===1?'':'s'} ${label}</h1><div class="toggle"><button id="vMap" class="${view==='map'?'on':''}">Map</button><button id="vList" class="${view==='list'?'on':''}">List</button></div></div>`+(view==='map'?`<button class="hostline" id="hostBtn">+ Host a meet</button>`:'')+
-   (view==='list'?(v.length?`<ul class="list">${v.map(({m,o},i)=>`<li class="item" data-i="${i}"><span class="dot" style="background:${colorFor(m,o)}"></span><span class="meta"><b>${esc(m.name)}</b><span>${miles(m)}${fmt(o)}${m.scene?' · '+esc(m.scene):''}</span></span><button class="go" data-go="${i}" aria-label="Navigate to ${esc(m.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></li>`).join('')}</ul>`:`<div class="empty">No meets ${label}. Try Tonight or This week.</div>`)+
-   `<div class="btns"><button class="btn" id="hostBtn">+ Host a meet</button>${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><p class="note">Red is full send, yellow is heating up, green is chill, grey hasn't started. Live crowd counts are coming soon.</p>`:'');
+  $('sheet').innerHTML=`<div class="handle"></div>${featured().map(({m},i)=>`<button class="feat" data-f="${i}">${m.photo?`<img src="${esc(m.photo)}" alt="">`:samplePhoto(m.name,2)}<span class="ft"><span class="fb">★ Featured · ${esc(accessLabel(m.access))}</span><b>${esc(m.name)}</b><span>${esc(longDate(m).split(' · ')[0])} · ${esc(m.venue||'')}</span></span></button>`).join('')}<div class="sheethead"><h1>${v.length} meet${v.length===1?'':'s'} ${label}</h1><div class="toggle"><button id="vMap" class="${view==='map'?'on':''}">Map</button><button id="vList" class="${view==='list'?'on':''}">List</button></div></div>`+(view==='map'?`<div class="maprow"><button class="hostline" id="hostBtn">+ Host a meet</button><button class="livetoggle${liveDemo?' on':''}" id="liveT"><span class="livedot"></span>Live demo ${liveDemo?'on':'off'}</button></div>`:'')+
+   (view==='list'?(v.length?`<ul class="list">${v.map(({m,o},i)=>`<li class="item" data-i="${i}"><span class="dot" style="background:${colorFor(m,o)}"></span><span class="meta"><b>${esc(m.name)}</b><span>${o.start<=azNow()?`<b style="color:${colorFor(m,o)}">${crowd(m)} here</b> · `:''}${miles(m)}${fmt(o)}${m.scene?' · '+esc(m.scene):''}</span></span><button class="go" data-go="${i}" aria-label="Navigate to ${esc(m.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></li>`).join('')}</ul>`:`<div class="empty">No meets ${label}. Try Tonight or This week.</div>`)+
+   `<div class="btns"><button class="btn" id="hostBtn">+ Host a meet</button>${SUGGEST_LINK?`<a class="btn" href="${SUGGEST_LINK}" target="_blank" rel="noopener">Suggest a meet</a>`:''}</div><button class="livetoggle${liveDemo?' on':''}" id="liveT"><span class="livedot"></span>Live demo ${liveDemo?'on':'off'}</button><p class="note">Red is full send, yellow is heating up, green is chill, grey hasn't started. Live crowd counts are coming soon.</p>`:'');
   $('sheet').querySelectorAll('.item').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.go'))return;selected=v[+el.dataset.i].m;map.setView([selected.latitude,selected.longitude],14);showCard();}));
   $('sheet').querySelectorAll('.go').forEach(el=>el.addEventListener('click',()=>navigate(v[+el.dataset.go].m)));
   $('sheet').querySelectorAll('.feat').forEach(el=>el.onclick=()=>openEvent(featured()[+el.dataset.f].m));if($('hostBtn'))$('hostBtn').onclick=startHost;
+  if($('liveT'))$('liveT').onclick=()=>{liveDemo=!liveDemo;try{localStorage.setItem('liveDemo',liveDemo?'on':'off');}catch(e){}const now=azNow();for(const w of ['now','tonight','weekend','week']){when=w;if(meets.some(m=>inWindow(nextOccurrence(m,now),now)))break;}$('when').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.w===when));render();};
   $('vMap').onclick=()=>{view='map';render();};$('vList').onclick=()=>{view='list';render();};
   placeLegend();
 }
@@ -590,11 +617,16 @@ function showCard(){const m=selected,o=nextOccurrence(m,azNow());
   <p class="p">${esc(m.address)}${me?' · '+dist(m).toFixed(1)+' mi':''}</p>
   <p class="p">${esc(m.repeats||'')} ${esc(m.day||m.date||'')} · ${esc(m.start_time||'')}${m.end_time?' to '+esc(m.end_time):''}</p>
   ${m.scene?`<div class="tags">${String(m.scene).split(';').map(s=>`<span>${esc(s.trim())}</span>`).join('')}</div>`:''}
+  ${(()=>{const live=o&&o.start<=azNow()&&o.end>azNow();if(!live)return'';const me=myCheckin(m);return me?`<div class="ci on"><span>✓</span><span class="ct"><b>You're checked in</b><span>+${me.pts} points · ${points()} total</span></span><button class="edit" id="ciLeave">Leave</button></div>`:`<button class="btn ci-btn" id="ciGo">📍 I'm here · Check in</button>`;})()}
+  ${whoSection(m,o)}
+  ${isCheckedIn(m)?`<div class="sec"><b>Perks near this meet</b><span>Demo</span></div>${perksFor(m).map(p=>`<div class="perk"><span>${p.i}</span><span class="pt"><b>${p.n}</b><span>${p.d} · ${p.dist} mi</span></span></div>`).join('')}`:''}
   ${gallery(m)}
   ${m.notes?`<p class="p">${esc(m.notes)}</p>`:''}
   ${m.host_instagram?`<p class="p">Host: <a href="https://instagram.com/${esc(String(m.host_instagram).replace('@',''))}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(m.host_instagram)}</a></p>`:''}
   <div class="btns"><button class="btn primary" id="nav">Navigate</button>${m.source_link?`<a class="btn" href="${esc(m.source_link)}" target="_blank" rel="noopener">See post</a>`:''}</div></div>`;
-  $('back').onclick=()=>{selected=null;render();};$('nav').onclick=()=>navigate(m);placeLegend();}
+  $('back').onclick=()=>{clearInterval(whoTimer);selected=null;render();};$('nav').onclick=()=>navigate(m);
+  if($('ciGo'))$('ciGo').onclick=()=>doCheckin(m);if($('ciLeave'))$('ciLeave').onclick=()=>leaveMeet(m);
+  bindWho(m);placeLegend();}
 function placeLegend(){requestAnimationFrame(()=>{$('legend').style.display=(tab!=='map'||mode)?'none':'';const h=$('sheet').offsetHeight+document.querySelector('.tabs').offsetHeight;$('legend').style.bottom=(h+12)+'px';document.documentElement.style.setProperty('--sheetH',h+'px');});}
 
 // --- navigation hand-off
@@ -634,6 +666,73 @@ function gallery(m){
  const tiles=real.length?real.map((u,i)=>`<figure><img src="${esc(u)}" alt="Photo from ${esc(m.name)}" loading="lazy"><figcaption>${ago[i]}</figcaption></figure>`).join('')
   :poolPick(m.name,3).map((p,i)=>photoTile(p,ago[i])).join('');
  return `<div class="sec"><b>Live photos</b><span>${real.length?'From the meet':'Sample photos · tap to view'}</span></div><div class="gallery">${tiles}</div>`;}
+
+// ===== Live crowds, Who's here, check-ins and rewards (demo) =====
+let liveDemo=true;try{liveDemo=localStorage.getItem('liveDemo')!=='off';}catch(e){}
+const T0=Date.now();
+function seeded(seed){let h=hash(String(seed))||1;return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296;};}
+const FIRST=['Andre','Lena','Priya','Tom','Jay','Carlos','Mia','Devon','Ari','Sofia','Nate','Jess','Omar','Tyler','Kenji','Rosa','Luis','Brooke','Malik','Hana','Eli','Vic','Dani','Rico','Tess','Marco','Ivy','Sean','Nico','Leah','Zack','Gabe','Remy','Kat','Drew','Yuki','Bri','Max','Cam','Jo'];
+const CARS={
+ BMW:['2016 BMW M3 (F80)','2021 BMW M4 Competition','2003 BMW M3 (E46)','2019 BMW M2 Competition','2011 BMW 1M','1991 BMW M3 (E30)','2024 BMW M3 Touring','2015 BMW M4 (F82)'],
+ Porsche:['2019 Porsche 911 GT3','1987 Porsche 911 Carrera','2022 Porsche 718 Cayman GT4','1997 Porsche 993 Carrera S','2023 Porsche 911 GT3 RS','2008 Porsche 997 Turbo'],
+ JDM:['1998 Toyota Supra Turbo','2002 Nissan Skyline GT-R (R34)','1993 Mazda RX-7 FD','2006 Mitsubishi Evo IX','2004 Subaru WRX STI','1999 Honda S2000','2023 Toyota GR Corolla','1995 Nissan 240SX','2023 Nissan Z','2021 Toyota GR Supra'],
+ Euro:['2018 Audi RS3','2020 Mercedes-AMG C63 S','2019 VW Golf R','2016 Audi R8 V10','2021 BMW M4 Competition','2014 Mercedes SLS AMG'],
+ Exotics:['2022 Lamborghini Huracán EVO','2019 McLaren 720S','2021 Ferrari F8 Tributo','2023 Ferrari 296 GTB','2020 Audi R8 V10 Performance'],
+ Vintage:['1969 Chevrolet Camaro SS','1972 Datsun 240Z','1965 Ford Mustang','1987 Buick Grand National','1970 Dodge Challenger'],
+ Classics:['1964 Chevrolet Impala','1969 Chevrolet Camaro SS','1957 Chevrolet Bel Air','1970 Chevelle SS'],
+ Lowriders:['1964 Chevrolet Impala lowrider','1984 Cadillac Coupe DeVille','1963 Impala SS on 13s','1979 Lincoln Continental'],
+ Trucks:['2022 Ford Raptor','2021 RAM TRX','2019 Toyota Tacoma TRD Pro','2023 Ford Bronco Raptor','2020 Jeep Gladiator Rubicon'],
+ 'Off-road':['2023 Ford Bronco Badlands','2021 Jeep Wrangler 392','2022 Toyota 4Runner TRD Pro','2020 Polaris RZR'],
+ Bikes:['2022 Ducati Panigale V4','2021 Kawasaki ZX-10R','2020 Harley-Davidson Road Glide','2023 BMW S 1000 RR','2019 Yamaha R1'],
+ Mix:['2020 Ford Mustang GT','2019 Chevrolet Corvette C8','2022 Honda Civic Type R','2018 Dodge Challenger Hellcat','2023 Toyota GR86','2017 Ford Focus RS','2021 Tesla Model 3 Performance','2015 Subaru WRX','2016 Chevrolet Camaro SS','2019 BMW M2 Competition','1998 Toyota Supra Turbo','2023 Porsche 911 Carrera']};
+const AVC=['#FF7A45','#A78BFA','#60A5FA','#34D399','#F472B6','#FBBF24','#22D3EE','#F87171'];
+function carPool(m){const sc=String(m.scene||'');let pool=[];Object.keys(CARS).forEach(k=>{if(k!=='Mix'&&sc.toLowerCase().includes(k.toLowerCase()))pool=pool.concat(CARS[k]);});return pool.length?pool.concat(pool,CARS.Mix):CARS.Mix;}
+const arrivals={};
+function crowd(m){const r=seeded('c'+m.name);const sz=(m.usual_size||'medium').toLowerCase();const[lo,hi]=sz==='large'?[60,140]:sz==='small'?[8,24]:[24,58];
+ const base=Math.round(lo+r()*(hi-lo));const grow=Math.floor((Date.now()-T0)/45000);return base+Math.min(grow,25)+(arrivals[m.name]||0)+(isCheckedIn(m)?1:0);}
+function crowdColor(n){return n>=60?'#F43F5E':n>=24?'#FACC15':'#34D399';}
+function attendees(m){const r=seeded('a'+m.name),pool=carPool(m),n=crowd(m),out=[];const show=Math.min(n,40);
+ for(let i=0;i<show;i++){const name=FIRST[Math.floor(r()*FIRST.length)],car=pool[Math.floor(r()*pool.length)];const mins=Math.floor(r()*80)+1;
+  out.push({id:'g'+i,name,car,handle:'demo_'+name.toLowerCase()+Math.floor(r()*90+10),city:['Phoenix','Scottsdale','Mesa','Tempe','Chandler','Glendale','Gilbert','Peoria'][Math.floor(r()*8)]+', AZ',status:['Daily','Weekend toy','Show car','Track car','Project in progress'][Math.floor(r()*5)],meets:Math.floor(r()*60)+1,color:AVC[i%AVC.length],demo:true,buildPublic:r()>.4,build:'',shows:'',mins,showCar:r()>.85});}
+ out.sort((a,b)=>a.mins-b.mins);
+ if(typeof crewDest!=='undefined'&&crewDest===m)crew.members.filter(x=>x.at&&PROFILES[x.id]).forEach(x=>out.unshift({...PROFILES[x.id],mins:Math.floor(r()*20)+2,crew:true}));
+ const extra=arrivals[m.name]||0;for(let i=0;i<Math.min(extra,6);i++){const rr=seeded('x'+m.name+i);const name=FIRST[Math.floor(rr()*FIRST.length)];out.unshift({id:'x'+i,name,car:pool[Math.floor(rr()*pool.length)],handle:'demo_'+name.toLowerCase(),city:'Phoenix, AZ',status:'Weekend toy',meets:Math.floor(rr()*30)+1,color:AVC[(i+3)%AVC.length],demo:true,buildPublic:false,mins:0});}
+ if(isCheckedIn(m)){const me=myProfile();out.unshift({...me,me:true,mins:Math.max(0,Math.round((Date.now()-myCheckin(m).t)/60000))});}
+ return out;}
+function ago(mins){return mins<1?'just pulled up':mins<60?mins+' min ago':Math.floor(mins/60)+' hr ago';}
+// check-ins
+function checkins(){try{return JSON.parse(localStorage.getItem('checkins')||'[]');}catch(e){return[];}}
+function saveCheckins(a){try{localStorage.setItem('checkins',JSON.stringify(a));}catch(e){}}
+function myCheckin(m){const day=new Date().toDateString();return checkins().find(c=>c.meet===m.name&&new Date(c.t).toDateString()===day&&!c.left);}
+function isCheckedIn(m){return !!myCheckin(m);}
+function points(){return checkins().reduce((s,c)=>s+(c.pts||0),0);}
+function badges(){const c=checkins(),meets=new Set(c.map(x=>x.meet)),scenes=new Set(c.flatMap(x=>String(x.scene||'').split(';').map(s=>s.trim()).filter(Boolean)));
+ return[{k:'First pull-up',d:'Check in to your first meet',on:c.length>=1,i:'🏁'},{k:'Regular',d:'Check in 5 times',on:c.length>=5,i:'🔁'},{k:'Explorer',d:'Check in to 3 different meets',on:meets.size>=3,i:'🧭'},{k:'Scene hopper',d:'Hit 3 different scenes',on:scenes.size>=3,i:'🎨'},{k:'Early bird',d:'Check in before 8 AM',on:c.some(x=>new Date(x.t).getHours()<8),i:'🌅'},{k:'Night owl',d:'Check in after 9 PM',on:c.some(x=>new Date(x.t).getHours()>=21),i:'🦉'}];}
+const PERKS=[['☕','Coffee spot','Free drip coffee with your check-in'],['🌮','Taco spot','10% off your order tonight'],['🧽','Car wash','$5 off a hand wash this week'],['🍔','Burger joint','Free fries with any burger'],['🥤','Smoothie bar','Buy one, get one half off'],['🔧','Detail shop','Free tire shine with any detail']];
+function perksFor(m){const r=seeded('p'+m.name);const a=PERKS.slice().sort(()=>r()-.5).slice(0,3);return a.map(([i,n,d])=>({i,n,d,dist:(r()*0.9+0.1).toFixed(1)}));}
+function doCheckin(m){const c=checkins();const first=!c.some(x=>x.meet===m.name);const pts=50+(first?25:0);c.push({meet:m.name,scene:m.scene||'',t:Date.now(),pts});const before=badges().filter(b=>b.on).length;saveCheckins(c);const nb=badges().filter(b=>b.on);
+ const fresh=nb.slice(before);showReward(m,pts,first,fresh);}
+function showReward(m,pts,first,fresh){const o=document.createElement('div');o.className='lightbox reward';
+ o.innerHTML=`<div class="rw"><div class="rw-pts">+${pts}</div><b>You're checked in</b><p class="p">${esc(m.name)}${first?' · first time here, +25 bonus':''}</p>${fresh.map(b=>`<div class="rw-badge">${b.i} New badge: <b>${esc(b.k)}</b></div>`).join('')}<div class="sec" style="text-align:left"><b>Perks near this meet</b><span>Demo</span></div>${perksFor(m).map(p=>`<div class="perk"><span>${p.i}</span><span class="pt"><b>${p.n}</b><span>${p.d} · ${p.dist} mi</span></span></div>`).join('')}<p class="note">${points()} points total. In the real app you can only check in when you're actually at the meet.</p><button class="btn primary" style="width:100%">Nice</button></div>`;
+ o.querySelector('button').onclick=()=>{o.remove();showCard();};document.body.appendChild(o);}
+function leaveMeet(m){const c=checkins();const x=c.find(z=>z.meet===m.name&&!z.left&&new Date(z.t).toDateString()===new Date().toDateString());if(x)x.left=Date.now();saveCheckins(c);showCard();}
+let whoTimer=null,whoAll=false,whoM=null;
+function whoSection(m,o){if(whoM!==m){whoAll=false;whoM=m;}const live=o&&o.start<=azNow()&&o.end>azNow();const list=attendees(m),n=crowd(m);const shown=whoAll?list:list.slice(0,6);
+ return `<div class="who">
+ <div class="sec"><b>${live?'Who\'s here':'Who\'s going'}</b><span>${live?'<span class="livedot"></span>LIVE · ':''}${n} ${live?'cars':'going'}</span></div>
+ <div class="crowdbar"><div style="width:${Math.min(100,n/1.4)}%;background:${crowdColor(n)}"></div></div>
+ <div class="crowdlbl" style="color:${crowdColor(n)}">${n>=60?'Full send':n>=24?'Heating up':'Chill'}</div>
+ <div id="arrive" class="arrive"></div>
+ <ul class="wholist">${shown.map((a,i)=>`<li data-w="${i}"><span class="crewav" style="background:${a.color||'#FF7A45'}">${initials(a.name)}</span><span class="meta"><b>${esc(a.me?'You':a.name)}${a.crew?' <span class="cb">Your crew</span>':''}${a.showCar?' <span class="cb sc">Show car</span>':''}</b><span>${esc(a.car||'')}</span></span><span class="wt">${live?ago(a.mins):'Going'}</span></li>`).join('')}</ul>
+ ${list.length>6?`<button class="back" id="whoMore">${whoAll?'Show less':'See all '+n+' '+(live?'cars':'people')}</button>`:''}
+ ${n>list.length&&whoAll?`<p class="p">+ ${n-list.length} more without public profiles</p>`:''}
+ </div>`;}
+function bindWho(m){const list=attendees(m);$('sheet').querySelectorAll('.wholist li').forEach(el=>el.onclick=()=>{const a=list[+el.dataset.w];if(a.me){tabTo('profile');return;}clearInterval(whoTimer);renderProfile(a,false,{label:'‹ Back to '+m.name,fn:()=>showCard()});});
+ if($('whoMore'))$('whoMore').onclick=()=>{whoAll=!whoAll;showCard();};
+ clearInterval(whoTimer);const o=nextOccurrence(m,azNow());if(!(o&&o.start<=azNow()&&o.end>azNow()))return;
+ whoTimer=setInterval(()=>{if(selected!==m||mode){clearInterval(whoTimer);return;}arrivals[m.name]=(arrivals[m.name]||0)+1;const a=attendees(m).find(x=>x.mins===0&&!x.me);const top=$('sheet').scrollTop;showCard();$('sheet').scrollTop=top;
+  const el=$('arrive');if(el&&a){el.innerHTML=`<span class="livedot"></span><b>${esc(a.name)}</b> just pulled up in a ${esc(a.car)}`;el.classList.add('show');}},12000);}
+function tabTo(t){const b=document.querySelector(`.tabs button[data-t="${t}"]`);if(b)b.click();}
 
 // ===== Crew tab (demo crew until accounts exist) =====
 let tab='map';
@@ -708,20 +807,21 @@ function saveMyProfile(p){try{localStorage.setItem('myProfile',JSON.stringify(p)
 function initials(n){return String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();}
 function lines(t){return String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);}
 function showBadge(kind){const k=kind.toLowerCase();if(k.startsWith('award'))return['#FACC15','rgba(250,204,21,.16)'];if(k.includes('show'))return['#FFB08F','rgba(255,90,31,.16)'];return['var(--muted)','var(--panel2)'];}
-function renderProfile(p,isMe){
+function renderProfile(p,isMe,back){
  const shows=lines(p.shows).map(l=>{const [ev,yr,...rest]=l.split(',').map(x=>x.trim());return{ev,yr:yr||'',kind:rest.join(', ')||'Attended'};});
  const showCount=shows.filter(x=>!/^attended$/i.test(x.kind)).length;
  const build=lines(p.build);
  const canSeeBuild=isMe||p.buildPublic;
  const src=p.photo||p.sample;const hero=src?`<img src="${esc(src)}" alt="${esc(p.car)}" onerror="this.replaceWith(document.createRange().createContextualFragment(samplePhoto('x',1)))">`:samplePhoto(p.car||p.name,1);
  const credit=!p.photo&&p.sample?`<div class="pf-credit">${isMe?'Sample photo until you add yours · ':''}Photo: <a href="${esc(p.creditLink)}" target="_blank" rel="noopener">${esc(p.credit)}</a> on Unsplash</div>`:'';
- $('sheet').innerHTML=`<div class="handle"></div>${isMe?'':'<button class="back" id="pfBack">‹ Back to crew</button>'}
+ $('sheet').innerHTML=`<div class="handle"></div>${isMe?'':`<button class="back" id="pfBack">${esc(back?back.label:'‹ Back to crew')}</button>`}
  <div style="position:relative"><div class="pf-hero">${hero}${credit}</div><div class="pf-av" style="background:${p.color||'#FF7A45'}">${initials(p.name)}</div></div>
  <div class="pf-head"><div><h2>${esc(p.car||'Your car')}</h2>
   <div class="pf-sub">${esc(p.name||'')}${p.city?' · '+esc(p.city):''}${p.handle?` · <a href="https://instagram.com/${encodeURIComponent(p.handle.replace('@',''))}" target="_blank" rel="noopener">@${esc(p.handle.replace('@',''))}</a>`:''}</div></div>
   ${isMe?'<button class="edit" id="pfEdit">Edit</button>':''}</div>
  ${p.status?`<div class="tags" style="margin-top:8px"><span>${esc(p.status)}</span>${p.demo?'<span class="demo">DEMO</span>':''}</div>`:''}
- <div class="stats"><div><b>${p.meets||0}</b><span>Meets</span></div><div><b>${showCount}</b><span>Show car</span></div><div><b>${shows.length}</b><span>Events</span></div></div>
+ <div class="stats"><div><b>${(p.meets||0)+(isMe?checkins().length:0)}</b><span>Meets</span></div><div><b>${showCount}</b><span>Show car</span></div><div><b>${shows.length}</b><span>Events</span></div></div>
+ ${isMe?`<div class="sec"><b>Rewards</b><span>${points()} points</span></div><div class="bdg">${badges().map(b=>`<div class="${b.on?'on':''}" title="${esc(b.d)}"><span>${b.i}</span><b>${esc(b.k)}</b><small>${esc(b.d)}</small></div>`).join('')}</div>`:''}
  ${p.askMe?`<div class="kv"><span>Ask me about</span><span>${esc(p.askMe)}</span></div>`:''}
  ${p.nextMod?`<div class="kv"><span>Next mod</span><span>${esc(p.nextMod)}</span></div>`:''}
  <div class="sec"><b>Build sheet</b><span>${p.buildPublic?'Public':'Private'}</span></div>
@@ -730,7 +830,7 @@ function renderProfile(p,isMe){
  ${shows.length?shows.map(x=>{const [c,b]=showBadge(x.kind);return `<div class="kv"><span style="color:var(--ink)">${esc(x.ev)}${x.yr?' · '+esc(x.yr):''}</span><span class="badge" style="color:${c};background:${b}">${esc(x.kind)}</span></div>`;}).join(''):`<p class="p">${isMe?'Add events like Bimmerinvasion, FuelFest or Wekfest in Edit.':'No events yet.'}</p>`}
  ${isMe?`<div class="sec"><b>Your events</b><span>${myEvents().length}</span></div>${myEvents().map((e,i)=>`<div class="kv" data-me="${i}" style="cursor:pointer"><span style="color:var(--ink)">${esc(e.name)}</span><span>${esc(longDate(e).split(' · ')[0])} ›</span></div>`).join('')}<button class="btn primary" id="pfHost" style="width:100%;margin-top:10px">+ Host a meet</button>`:''}${isMe?'<p class="note">Your profile is saved on this phone for now. It goes online when accounts are added.</p>':'<p class="note">Demo profile.</p>'}`;
  if(isMe){$('pfEdit').onclick=()=>editProfile(p);$('pfHost').onclick=startHost;$('sheet').querySelectorAll('[data-me]').forEach(el=>el.onclick=()=>{const e=myEvents()[+el.dataset.me];const m=meets.find(x=>x.id===e.id)||e;openEvent(m);});}
- if(!isMe)$('pfBack').onclick=()=>{$('sheet').classList.remove('tall');renderCrewSheet();};
+ if(!isMe)$('pfBack').onclick=()=>{$('sheet').classList.remove('tall');back?back.fn():renderCrewSheet();};
  $('sheet').scrollTop=0;placeLegend();}
 function editProfile(p){
  const opt=s=>['Daily','Weekend toy','Track car','Show car','Project in progress'].map(o=>`<option${o===s?' selected':''}>${o}</option>`).join('');
