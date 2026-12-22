@@ -150,7 +150,7 @@ body.profile .sheet,body.crew .sheet.tall{max-height:80vh}
 .faq{border-top:1px solid var(--line);padding:8px 0}.faq summary{font-size:14px;font-weight:600;cursor:pointer}
 .decide{display:flex;gap:6px}.decide button{width:38px;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;cursor:pointer}.decide button:first-child{background:var(--green);border-color:var(--green);color:#062}
 .steps{display:flex;gap:4px;margin-top:4px}.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps .done{background:var(--accent)}.steps .cur{background:#FFB08F}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin:6px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.form input,.form select,.form textarea{box-sizing:border-box;width:100%;min-width:0}.two label{margin:6px 0}
 .form .check{flex-direction:row;align-items:center;gap:10px;color:var(--ink)}.form .check input{width:22px;height:22px;accent-color:#FF5A1F}
 .example{width:100%;padding:12px;border-radius:12px;border:1px dashed rgba(245,158,11,.7);background:rgba(245,158,11,.08);color:#F59E0B;font-weight:600;cursor:pointer;margin-top:8px}
 .vpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vpick .chip{height:auto;min-height:34px;padding:6px 12px;white-space:normal;text-align:left}
@@ -938,7 +938,7 @@ function drawHost(){const s=hostStep,d=draft;const sel=(name,opts,val)=>`<select
  $('hxNext').onclick=()=>{if(last){publishDraft();return;}if(!collect())return;hostStep++;drawHost();};
  if($('hxEx'))$('hxEx').onclick=()=>{const keepId=d.id;draft={...EVENTS[0],id:keepId,mine:true,demo:false,stats:null,date:'2027-02-20'};drawHost();};
  if($('hxPhoto'))$('hxPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,1200/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);d.photo=c.toDataURL('image/jpeg',.75);d.credit='';URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(f);};
- $('sheet').querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>{const ta=$('hxVend');const c=b.dataset.vc;const ls=lines(ta.value);if(ls.some(l=>l.split(',')[0].trim()===c)){ta.value=ls.filter(l=>l.split(',')[0].trim()!==c).join('\n');b.classList.remove('on');}else{ta.value=[...ls,c+', , Vendor to be announced'].join('\n');b.classList.add('on');}});
+ $('sheet').querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>{const ta=$('hxVend');const c=b.dataset.vc;const ls=lines(ta.value);if(ls.some(l=>l.split(',')[0].trim()===c)){ta.value=ls.filter(l=>l.split(',')[0].trim()!==c).join('\n');b.classList.remove('on');}else{ta.value=[...ls,c+', '+c+' vendor, Vendor to be announced'].join('\n');b.classList.add('on');}});
  $('sheet').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const ta=$('hxRules');const r=RULE_PRESETS[+b.dataset.rp];const ls=lines(ta.value);if(ls.includes(r)){ta.value=ls.filter(l=>l!==r).join('\n');b.classList.remove('on');}else{ta.value=[...ls,r].join('\n');b.classList.add('on');}});
  $('sheet').scrollTop=0;}
 function openEventInto(d){const sheet=$('sheet');
